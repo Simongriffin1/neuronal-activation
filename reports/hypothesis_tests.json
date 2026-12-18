@@ -1,0 +1,864 @@
+{
+ "h2": {
+  "per_condition": [
+   {
+    "gene": "TRPC1",
+    "intensity": 3,
+    "amplitude": {
+     "label": "TRPC1@3 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.6383649567045594,
+     "ci_lo": -0.22078500847993068,
+     "ci_hi": 1.409591796033197,
+     "p_boot": 0.125,
+     "sign_stability": 0.9375,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPC1@3 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": -0.15999999999999995,
+     "ci_lo": -0.5599999999999999,
+     "ci_hi": 0.16,
+     "p_boot": 0.4746,
+     "sign_stability": 0.7627,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPC1",
+    "intensity": 6,
+    "amplitude": {
+     "label": "TRPC1@6 amplitude",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.755906677356243,
+     "ci_lo": 0.12033159631365327,
+     "ci_hi": 1.4543141267059307,
+     "p_boot": 0.016,
+     "sign_stability": 0.992,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPC1@6 reliability",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.010000000000000009,
+     "ci_lo": -0.42024999999999985,
+     "ci_hi": 0.44000000000000006,
+     "p_boot": 0.9744,
+     "sign_stability": 0.5128,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPC1",
+    "intensity": 9,
+    "amplitude": {
+     "label": "TRPC1@9 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.6511952452988035,
+     "ci_lo": 0.17756166031344203,
+     "ci_hi": 1.0007143712787747,
+     "p_boot": 0.0078,
+     "sign_stability": 0.9961,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPC1@9 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.039999999999999925,
+     "ci_lo": -0.44000000000000006,
+     "ci_hi": 0.52,
+     "p_boot": 0.8972,
+     "sign_stability": 0.5514,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPC1",
+    "intensity": 12,
+    "amplitude": {
+     "label": "TRPC1@12 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.48815561391114204,
+     "ci_lo": 0.1730305276001693,
+     "ci_hi": 0.7703177616492796,
+     "p_boot": 0.0018,
+     "sign_stability": 0.9991,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPC1@12 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 1.1102230246251565e-16,
+     "ci_lo": -0.36,
+     "ci_hi": 0.36,
+     "p_boot": 1.0,
+     "sign_stability": 0.4803,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPC1",
+    "intensity": 15,
+    "amplitude": {
+     "label": "TRPC1@15 amplitude",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.5291467503841624,
+     "ci_lo": 0.2361672984573972,
+     "ci_hi": 0.7991633086134717,
+     "p_boot": 0.0008,
+     "sign_stability": 0.9996,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPC1@15 reliability",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": -0.19,
+     "ci_lo": -0.72,
+     "ci_hi": 0.33999999999999997,
+     "p_boot": 0.5152,
+     "sign_stability": 0.7424,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPP2",
+    "intensity": 3,
+    "amplitude": {
+     "label": "TRPP2@3 amplitude",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": -0.03406677052674356,
+     "ci_lo": -0.37194270826746484,
+     "ci_hi": 0.413746634597993,
+     "p_boot": 0.855,
+     "sign_stability": 0.5725,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPP2@3 reliability",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.12000000000000002,
+     "ci_lo": 0.0,
+     "ci_hi": 0.27999999999999997,
+     "p_boot": 0.1514,
+     "sign_stability": 0.9243,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPP2",
+    "intensity": 6,
+    "amplitude": {
+     "label": "TRPP2@6 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.50668111335826,
+     "ci_lo": 0.09341400635271621,
+     "ci_hi": 0.9824227618947776,
+     "p_boot": 0.0152,
+     "sign_stability": 0.9924,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPP2@6 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.039999999999999925,
+     "ci_lo": -0.2,
+     "ci_hi": 0.27999999999999997,
+     "p_boot": 0.7582,
+     "sign_stability": 0.6209,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPP2",
+    "intensity": 9,
+    "amplitude": {
+     "label": "TRPP2@9 amplitude",
+     "n_treat": 3,
+     "n_control": 4,
+     "estimate": 0.9380590920114038,
+     "ci_lo": 0.6508818301524308,
+     "ci_hi": 1.219495799625462,
+     "p_boot": 0.00019998000199980003,
+     "sign_stability": 1.0,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPP2@9 reliability",
+     "n_treat": 3,
+     "n_control": 4,
+     "estimate": -0.016666666666666663,
+     "ci_lo": -0.23333333333333334,
+     "ci_hi": 0.15000000000000008,
+     "p_boot": 0.9344,
+     "sign_stability": 0.5328,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPP2",
+    "intensity": 12,
+    "amplitude": {
+     "label": "TRPP2@12 amplitude",
+     "n_treat": 4,
+     "n_control": 5,
+     "estimate": 0.801688769329096,
+     "ci_lo": 0.2924709780819277,
+     "ci_hi": 1.0640574482606056,
+     "p_boot": 0.0076,
+     "sign_stability": 0.9962,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPP2@12 reliability",
+     "n_treat": 4,
+     "n_control": 5,
+     "estimate": -0.3,
+     "ci_lo": -0.55,
+     "ci_hi": -0.050000000000000044,
+     "p_boot": 0.0206,
+     "sign_stability": 0.9897,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPP2",
+    "intensity": 15,
+    "amplitude": {
+     "label": "TRPP2@15 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.5761053957534885,
+     "ci_lo": 0.22998678916240625,
+     "ci_hi": 0.9568205897260744,
+     "p_boot": 0.0002,
+     "sign_stability": 0.9999,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPP2@15 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.2,
+     "ci_lo": -0.16000000000000003,
+     "ci_hi": 0.6,
+     "p_boot": 0.3548,
+     "sign_stability": 0.8226,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPM4",
+    "intensity": 3,
+    "amplitude": {
+     "label": "TRPM4@3 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 1.9416731966495375,
+     "ci_lo": -0.041758574599553115,
+     "ci_hi": 4.558805175545776,
+     "p_boot": 0.058554698657526424,
+     "sign_stability": 0.9707226506712368,
+     "statistic": "log_ratio",
+     "n_replicates": 7002
+    },
+    "reliability": {
+     "label": "TRPM4@3 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.15999999999999998,
+     "ci_lo": -0.12000000000000002,
+     "ci_hi": 0.44,
+     "p_boot": 0.3202,
+     "sign_stability": 0.8399,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPM4",
+    "intensity": 6,
+    "amplitude": {
+     "label": "TRPM4@6 amplitude",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.854970956199783,
+     "ci_lo": 0.44556631247566075,
+     "ci_hi": 1.3141990385761158,
+     "p_boot": 0.00019998000199980003,
+     "sign_stability": 1.0,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPM4@6 reliability",
+     "n_treat": 5,
+     "n_control": 4,
+     "estimate": 0.35999999999999993,
+     "ci_lo": 0.15999999999999998,
+     "ci_hi": 0.56,
+     "p_boot": 0.0006,
+     "sign_stability": 0.9997,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPM4",
+    "intensity": 9,
+    "amplitude": {
+     "label": "TRPM4@9 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.5425088362524095,
+     "ci_lo": 0.06762077798651722,
+     "ci_hi": 1.1404966597658037,
+     "p_boot": 0.021,
+     "sign_stability": 0.9895,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPM4@9 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.24000000000000005,
+     "ci_lo": 0.08000000000000002,
+     "ci_hi": 0.4000000000000001,
+     "p_boot": 0.0016,
+     "sign_stability": 0.9992,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPM4",
+    "intensity": 12,
+    "amplitude": {
+     "label": "TRPM4@12 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.1591735095596723,
+     "ci_lo": -0.26286200764433354,
+     "ci_hi": 0.4774453046231244,
+     "p_boot": 0.4226,
+     "sign_stability": 0.7887,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPM4@12 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": -0.32,
+     "ci_lo": -0.52,
+     "ci_hi": -0.15999999999999992,
+     "p_boot": 0.00019998000199980003,
+     "sign_stability": 1.0,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   },
+   {
+    "gene": "TRPM4",
+    "intensity": 15,
+    "amplitude": {
+     "label": "TRPM4@15 amplitude",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.6838378947183817,
+     "ci_lo": 0.07497500411028163,
+     "ci_hi": 1.1294772849731571,
+     "p_boot": 0.0272,
+     "sign_stability": 0.9864,
+     "statistic": "log_ratio",
+     "n_replicates": 10000
+    },
+    "reliability": {
+     "label": "TRPM4@15 reliability",
+     "n_treat": 5,
+     "n_control": 5,
+     "estimate": 0.040000000000000036,
+     "ci_lo": -0.11999999999999988,
+     "ci_hi": 0.19999999999999996,
+     "p_boot": 0.8356,
+     "sign_stability": 0.5822,
+     "statistic": "difference",
+     "n_replicates": 10000
+    }
+   }
+  ],
+  "pooled": {
+   "n_pairs": 15,
+   "mean_log_amplitude_ratio": 0.6688934157973466,
+   "mean_fold_amplitude": 1.9520759885572068,
+   "amplitude_t_p": 3.26015258798188e-05,
+   "mean_reliability_diff": 0.014888888888888896,
+   "reliability_ci": [
+    -0.0800111111111111,
+    0.10955555555555554
+   ],
+   "reliability_t_p": 0.7698533171186884,
+   "n_amplitude_up_reliability_down": 5,
+   "spearman_rho": 0.17694377038727674,
+   "spearman_p": 0.5281341561656636
+  }
+ },
+ "trial_level": {
+  "per_condition": [
+   {
+    "label": "TRPC1@3",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 7.516198801843943,
+    "dish_se": 5.506184726480291,
+    "dish_p": 0.20938841094582256,
+    "trial_estimate": 7.516198801843947,
+    "trial_se": 5.245077836982229,
+    "p_cluster_z": 0.1518577141074916,
+    "p_cluster_t": 0.1856656398205476,
+    "se_ratio": 0.9525793444156805,
+    "icc_within": 0.1791886388739596,
+    "notes": [
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPC1@6",
+    "n_dishes": 9,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 4,
+    "n_trials": 45,
+    "dish_estimate": 11.587651174919177,
+    "dish_se": 5.170415621758642,
+    "dish_p": 0.05841905539407462,
+    "trial_estimate": 11.587651174919179,
+    "trial_se": 4.870062411362593,
+    "p_cluster_z": 0.0173425412513927,
+    "p_cluster_t": 0.044589917432327104,
+    "se_ratio": 0.941909271445786,
+    "icc_within": 0.02265858216855706,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 9 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPC1@9",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 11.549873841656607,
+    "dish_se": 5.067967818115549,
+    "dish_p": 0.05215306232660106,
+    "trial_estimate": 11.549873841656611,
+    "trial_se": 4.827641461700276,
+    "p_cluster_z": 0.01673646864338393,
+    "p_cluster_t": 0.04039505086398595,
+    "se_ratio": 0.9525793444156805,
+    "icc_within": 0.021197582517051013,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPC1@12",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 14.273399776762368,
+    "dish_se": 5.429878412030161,
+    "dish_p": 0.03024020794345171,
+    "trial_estimate": 14.27339977676237,
+    "trial_se": 5.172390017988546,
+    "p_cluster_z": 0.005788339563132788,
+    "p_cluster_t": 0.022128920844866985,
+    "se_ratio": 0.9525793444156804,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPC1@15",
+    "n_dishes": 9,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 4,
+    "n_trials": 45,
+    "dish_estimate": 15.078867130417386,
+    "dish_se": 4.8847911605443874,
+    "dish_p": 0.024588386739551864,
+    "trial_estimate": 15.078867130417377,
+    "trial_se": 4.654854565647355,
+    "p_cluster_z": 0.0011978766413014278,
+    "p_cluster_t": 0.011888575931723142,
+    "se_ratio": 0.9529280603121205,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 9 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPP2@3",
+    "n_dishes": 9,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 4,
+    "n_trials": 45,
+    "dish_estimate": -0.3985547421019522,
+    "dish_se": 2.6406941627250853,
+    "dish_p": 0.8725219103925934,
+    "trial_estimate": -0.3985547421019503,
+    "trial_se": 2.4617622582577,
+    "p_cluster_z": 0.8713860639248596,
+    "p_cluster_t": 0.8754003430769545,
+    "se_ratio": 0.932240580150056,
+    "icc_within": 0.011244482170189776,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 9 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPP2@6",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 9.619083270740306,
+    "dish_se": 4.178553540957621,
+    "dish_p": 0.05031251053396129,
+    "trial_estimate": 9.619083270740308,
+    "trial_se": 3.980403792651231,
+    "p_cluster_z": 0.015665795660579983,
+    "p_cluster_t": 0.03882588730922616,
+    "se_ratio": 0.9525793444156805,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPP2@9",
+    "n_dishes": 7,
+    "n_dishes_treat": 3,
+    "n_dishes_control": 4,
+    "n_trials": 35,
+    "dish_estimate": 21.289967075085958,
+    "dish_se": 4.82011290742061,
+    "dish_p": 0.003969176237139373,
+    "trial_estimate": 21.289967075085936,
+    "trial_se": 4.341073816807415,
+    "p_cluster_z": 9.37568344066767e-07,
+    "p_cluster_t": 0.0026991311149065435,
+    "se_ratio": 0.9006166245865923,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 7 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPP2@12",
+    "n_dishes": 9,
+    "n_dishes_treat": 4,
+    "n_dishes_control": 5,
+    "n_trials": 45,
+    "dish_estimate": 29.050624386109096,
+    "dish_se": 10.572344577893057,
+    "dish_p": 0.017039828045533396,
+    "trial_estimate": 29.050624386109124,
+    "trial_se": 9.82889873271517,
+    "p_cluster_z": 0.003120274188535985,
+    "p_cluster_t": 0.018267695049356585,
+    "se_ratio": 0.9296801348366525,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 9 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPP2@15",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 24.038570441760278,
+    "dish_se": 7.881562451245396,
+    "dish_p": 0.015821631652140736,
+    "trial_estimate": 24.038570441760275,
+    "trial_se": 7.507813592778584,
+    "p_cluster_z": 0.0013656844429862007,
+    "p_cluster_t": 0.010799940563114993,
+    "se_ratio": 0.9525793444156806,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPM4@3",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 16.72734697001012,
+    "dish_se": 9.371360652294806,
+    "dish_p": 0.11210163380497257,
+    "trial_estimate": 16.72734697001012,
+    "trial_se": 8.92696458644589,
+    "p_cluster_z": 0.06095798517185218,
+    "p_cluster_t": 0.09372888379111455,
+    "se_ratio": 0.9525793444156806,
+    "icc_within": 0.004037411590391844,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPM4@6",
+    "n_dishes": 9,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 4,
+    "n_trials": 45,
+    "dish_estimate": 12.127232116741759,
+    "dish_se": 3.3935334561845902,
+    "dish_p": 0.01251356953302284,
+    "trial_estimate": 12.127232116741766,
+    "trial_se": 3.229355034210971,
+    "p_cluster_z": 0.00017312644429462278,
+    "p_cluster_t": 0.00558164521801375,
+    "se_ratio": 0.951620214123892,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 9 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPM4@9",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 21.179032618613324,
+    "dish_se": 11.132312296447003,
+    "dish_p": 0.09360921404725452,
+    "trial_estimate": 21.17903261861332,
+    "trial_se": 10.6044107491801,
+    "p_cluster_z": 0.04580444953403989,
+    "p_cluster_t": 0.07690028217620545,
+    "se_ratio": 0.9525793444156802,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPM4@12",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 5.042656499116607,
+    "dish_se": 6.821335824026377,
+    "dish_p": 0.48088214465702134,
+    "trial_estimate": 5.042656499116605,
+    "trial_se": 6.49786360729024,
+    "p_cluster_z": 0.4377204231229068,
+    "p_cluster_t": 0.45762823350357007,
+    "se_ratio": 0.9525793444156802,
+    "icc_within": 0.0,
+    "notes": [
+     "between-dish variance within this condition is ~zero: dishes are statistically indistinguishable and a dish random intercept is not identifiable",
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   },
+   {
+    "label": "TRPM4@15",
+    "n_dishes": 10,
+    "n_dishes_treat": 5,
+    "n_dishes_control": 5,
+    "n_trials": 50,
+    "dish_estimate": 42.823108924630596,
+    "dish_se": 23.0158644005564,
+    "dish_p": 0.09983995293734069,
+    "trial_estimate": 42.8231089246306,
+    "trial_se": 21.924437021842216,
+    "p_cluster_z": 0.05079428827366388,
+    "p_cluster_t": 0.08253957676435998,
+    "se_ratio": 0.9525793444156806,
+    "icc_within": 0.30015414952397734,
+    "notes": [
+     "only 10 clusters; read p_cluster_t, not p_cluster_z"
+    ]
+   }
+  ],
+  "median_se_ratio": 0.9525793444156804,
+  "median_icc_within": 0.0,
+  "n_conditions_icc_below_0.05": 13,
+  "agreement_with_dish_level_z": 11,
+  "agreement_with_dish_level_t": 12,
+  "n_conditions": 15
+ },
+ "shared_controls": {
+  "control_file": "Fig5/e_crispr_p2/ctr.mat",
+  "n_control_dishes": 7,
+  "n_replicates": 10000,
+  "effects": {
+   "TRPP1 KD": [
+    -0.42929309135784827,
+    -0.6568661765341606,
+    -0.20620828473923888
+   ],
+   "TRPP2 KD": [
+    -0.44895992854690414,
+    -0.7119350903775062,
+    -0.2219091859424703
+   ],
+   "TRPM4 KD": [
+    -0.4671498391730196,
+    -0.7389914762115738,
+    -0.21354303768011582
+   ]
+  },
+  "rank_probabilities": {
+   "TRPP1 KD": {
+    "1": 0.2522,
+    "2": 0.3554,
+    "3": 0.3924
+   },
+   "TRPP2 KD": {
+    "1": 0.3295,
+    "2": 0.3475,
+    "3": 0.323
+   },
+   "TRPM4 KD": {
+    "1": 0.4183,
+    "2": 0.2971,
+    "3": 0.2846
+   }
+  },
+  "p_observed_order": 0.2184,
+  "notes": []
+ },
+ "confounders": [
+  {
+   "metric": "mean_auc",
+   "covariate": "baseline_sd",
+   "n": 160,
+   "spearman_rho": 0.11232633497207883,
+   "p": 0.1573127358882254,
+   "note": ""
+  },
+  {
+   "metric": "mean_auc",
+   "covariate": "baseline_event_rate",
+   "n": 160,
+   "spearman_rho": -0.0636004971097851,
+   "p": 0.42429546663932777,
+   "note": ""
+  },
+  {
+   "metric": "mean_auc",
+   "covariate": "baseline_drift",
+   "n": 160,
+   "spearman_rho": -0.2452258597554187,
+   "p": 0.0017754385001257692,
+   "note": ""
+  },
+  {
+   "metric": "mean_latency",
+   "covariate": "baseline_sd",
+   "n": 159,
+   "spearman_rho": 0.3339707276299967,
+   "p": 1.691370935806264e-05,
+   "note": ""
+  },
+  {
+   "metric": "mean_latency",
+   "covariate": "baseline_event_rate",
+   "n": 159,
+   "spearman_rho": -0.24420519314747088,
+   "p": 0.001921402867345655,
+   "note": ""
+  },
+  {
+   "metric": "mean_latency",
+   "covariate": "baseline_drift",
+   "n": 159,
+   "spearman_rho": 0.1352126762351954,
+   "p": 0.08925752932500294,
+   "note": ""
+  },
+  {
+   "metric": "mean_recovery",
+   "covariate": "baseline_sd",
+   "n": 155,
+   "spearman_rho": 0.15672505762429648,
+   "p": 0.05147852280198905,
+   "note": ""
+  },
+  {
+   "metric": "mean_recovery",
+   "covariate": "baseline_event_rate",
+   "n": 155,
+   "spearman_rho": -0.32007973011043894,
+   "p": 4.906405800200847e-05,
+   "note": ""
+  },
+  {
+   "metric": "mean_recovery",
+   "covariate": "baseline_drift",
+   "n": 155,
+   "spearman_rho": -0.032691739088061104,
+   "p": 0.6863434184660041,
+   "note": ""
+  }
+ ]
+}

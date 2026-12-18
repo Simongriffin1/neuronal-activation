@@ -66,6 +66,16 @@ quietly wrong with it omitted.
 
 ## 2. 91% of the variance is trial-to-trial, not dish-to-dish
 
+> **Partly corrected on Day 4.** The descriptive finding holds and is in fact
+> stronger: computed *within* condition rather than pooled across all 36, the
+> median ICC is 0.000, not 0.088 — the pooled figure absorbed real
+> between-condition differences. But the inference drawn below, that the trial
+> layer carries substantial untapped statistical power ("effective n ~591"), is
+> **wrong** and is retracted. Using every repeat buys about 5% in standard
+> error, not 3.7x, and nothing after a small-cluster correction. See
+> `docs/hypothesis-tests.md` section 3. The paragraphs below are kept as written;
+> read the "effective n" claim as superseded.
+
 This is the substitute Hypothesis 3, and it has a clear answer. Decomposing
 trial-level AUC across all 160 Fig 7 dishes and their 800 stimulus repeats:
 

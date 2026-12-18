@@ -3,7 +3,7 @@
 Quantitative characterization of sonogenetic actuator performance, built on
 publicly available experimental data.
 
-**Current state: Day 3 complete — independent characterisation and QC methods.** Nothing in this repository contains synthetic or
+**Current state: Day 4 complete — hypotheses tested, confounders screened.** Nothing in this repository contains synthetic or
 simulated data.
 
 ## What this is
@@ -24,6 +24,8 @@ Start here:
   recomputed from source data: what reproduced, what did not, and why
 - [`docs/characterization.md`](docs/characterization.md) — the first results
   this project measures that the paper does not
+- [`docs/hypothesis-tests.md`](docs/hypothesis-tests.md) — formal tests,
+  confounders, and what stands or falls
 
 ## Findings so far
 
@@ -73,10 +75,10 @@ do not imply are set out in `docs/data-inventory.md` §5.
     multiple-comparisons artefact, part spontaneous bursting. A time-locked test
     against a within-dish null brings that to 0.07, and only then does a
     dose-response in response probability become visible at all.
-12. **91% of the variance is trial-to-trial, not dish-to-dish** (ICC = 0.088
-    over 160 dishes and 800 stimulus repeats). The one-value-per-dish summary
-    discards the layer where almost all the variability lives, and this is why
-    averaging over stimuli was load-bearing in Day 2.
+12. **Within a condition, dishes are statistically indistinguishable** — median
+    ICC 0.000, and a dish random intercept cannot be fitted at all. Essentially
+    all response variance is trial-to-trial, which is why averaging over stimuli
+    was load-bearing in Day 2.
 13. **Doubling the response does not make it more reliable.** The constructs
     raise amplitude 2.18× on average while changing per-trial reliability by
     +0.015; in 5 of 15 construct × intensity pairs amplitude rose as
@@ -84,6 +86,28 @@ do not imply are set out in `docs/data-inventory.md` §5.
 14. **I50 is not identifiable for any construct** — no series saturates by
     15 W/cm², so actuator "sensitivity" cannot be quantified as an EC50 from
     these experiments.
+
+### Day 4 — formal tests
+
+15. **Amplitude and reliability are dissociated.** Overexpression raises
+    amplitude 1.95× (p = 3.3e-05) while changing per-trial reliability by +0.015,
+    bounded to [−0.08, +0.11]. An informative null, not an underpowered one:
+    these constructs make the response bigger, not more reliable. Selecting
+    constructs on response magnitude — what this literature reports — would not
+    distinguish a construct that improves reliability from one that degrades it.
+16. **Fig 5h's channel ranking is not supported by its own data.** With the
+    shared control resampled once per replicate, the three knock-down effects are
+    the same size to within rounding and the observed rank order is reproduced
+    22% of the time, against 17% from chance. Each channel is individually on the
+    pathway; they cannot be ordered.
+17. **A Day 3 claim is retracted.** The trial layer does not carry substantial
+    untapped power — ~5% in standard error, and nothing after a small-cluster
+    correction. The dish-level test is the right analysis and the paper's choice
+    of dish-level n is defensible.
+18. **Latency and recovery are confounded**, latency partly by our own estimator
+    (ρ = +0.33 with baseline noise). Kinetic claims from this archive, including
+    Fig 7f's sub-100 ms TRPM4 onset, are its least secure results. Amplitude is
+    clean.
 
 ## Layout
 
