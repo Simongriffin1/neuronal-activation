@@ -1,0 +1,1037 @@
+{
+ "n_traces": 494,
+ "n_condition_files": 111,
+ "n_unique_signals": 422,
+ "duplicate_groups": [
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/c_crispr_m7/ctr.mat::fdata4",
+    "Fig5/d_crispr_p1/ctr.mat::fdata7",
+    "Fig5/e_crispr_p2/ctr.mat::fdata7",
+    "Fig6/b_crispr_m4/ctr.mat::fdata7",
+    "FigS10/m4/ctr.mat::fdata7"
+   ]
+  },
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata2",
+    "Fig5/e_crispr_p2/ctr.mat::fdata2",
+    "Fig6/b_crispr_m4/ctr.mat::fdata2",
+    "FigS10/m4/ctr.mat::fdata2",
+    "FigS9/b_non targeting/ctr.mat::fdata1"
+   ]
+  },
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata3",
+    "Fig5/e_crispr_p2/ctr.mat::fdata3",
+    "Fig6/b_crispr_m4/ctr.mat::fdata3",
+    "FigS10/m4/ctr.mat::fdata3",
+    "FigS9/b_non targeting/ctr.mat::fdata2"
+   ]
+  },
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata4",
+    "Fig5/e_crispr_p2/ctr.mat::fdata4",
+    "Fig6/b_crispr_m4/ctr.mat::fdata4",
+    "FigS10/m4/ctr.mat::fdata4",
+    "FigS9/b_non targeting/ctr.mat::fdata3"
+   ]
+  },
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata5",
+    "Fig5/e_crispr_p2/ctr.mat::fdata5",
+    "Fig6/b_crispr_m4/ctr.mat::fdata5",
+    "FigS10/m4/ctr.mat::fdata5",
+    "FigS9/b_non targeting/ctr.mat::fdata4"
+   ]
+  },
+  {
+   "size": 5,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata6",
+    "Fig5/e_crispr_p2/ctr.mat::fdata6",
+    "Fig6/b_crispr_m4/ctr.mat::fdata6",
+    "FigS10/m4/ctr.mat::fdata6",
+    "FigS9/b_non targeting/ctr.mat::fdata5"
+   ]
+  },
+  {
+   "size": 4,
+   "spans_files": true,
+   "members": [
+    "Fig5/d_crispr_p1/ctr.mat::fdata1",
+    "Fig5/e_crispr_p2/ctr.mat::fdata1",
+    "Fig6/b_crispr_m4/ctr.mat::fdata1",
+    "FigS10/m4/ctr.mat::fdata1"
+   ]
+  },
+  {
+   "size": 4,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata10",
+    "Fig6/b_crispr_m4/m4.mat::fdata9",
+    "FigS10/m4/m4.mat::fdata10",
+    "FigS10/m4/m4.mat::fdata9"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig4/f_GsMtx/ctr.mat::fdata1",
+    "Fig6/c_t-type/ctr.mat::fdata1",
+    "FigS10/t-type/ctr.mat::fdata1"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig4/f_GsMtx/ctr.mat::fdata2",
+    "Fig6/c_t-type/ctr.mat::fdata2",
+    "FigS10/t-type/ctr.mat::fdata2"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig4/f_GsMtx/ctr.mat::fdata3",
+    "Fig6/c_t-type/ctr.mat::fdata3",
+    "FigS10/t-type/ctr.mat::fdata3"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig4/f_GsMtx/ctr.mat::fdata4",
+    "Fig6/c_t-type/ctr.mat::fdata4",
+    "FigS10/t-type/ctr.mat::fdata4"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig4/f_GsMtx/ctr.mat::fdata5",
+    "Fig6/c_t-type/ctr.mat::fdata5",
+    "FigS10/t-type/ctr.mat::fdata5"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig5/f_crispr_piezo/ctr.mat::fdata1",
+    "Fig5/g_crispr_c1/ctr.mat::fdata1",
+    "FigS4/ctr.mat::fdata1"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig5/f_crispr_piezo/ctr.mat::fdata2",
+    "Fig5/g_crispr_c1/ctr.mat::fdata2",
+    "FigS4/ctr.mat::fdata2"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "Fig5/f_crispr_piezo/ctr.mat::fdata3",
+    "Fig5/g_crispr_c1/ctr.mat::fdata3",
+    "FigS4/ctr.mat::fdata4"
+   ]
+  },
+  {
+   "size": 3,
+   "spans_files": true,
+   "members": [
+    "FigS5/e_spon_cytoD/10uM_fdata.mat::fdata",
+    "FigS5/e_spon_cytoD/1uM_fdata.mat::fdata",
+    "FigS5/e_spon_cytoD/ctr_fdata.mat::fdata"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig2/h-i_actin/ctr.mat::fdata1",
+    "Fig4/d_RR/ctr.mat::fdata1"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig2/h-i_actin/ctr.mat::fdata2",
+    "Fig4/d_RR/ctr.mat::fdata3"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig5/f_crispr_piezo/ctr.mat::fdata4",
+    "Fig5/g_crispr_c1/ctr.mat::fdata4"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig5/f_crispr_piezo/ctr.mat::fdata5",
+    "Fig5/g_crispr_c1/ctr.mat::fdata5"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata1",
+    "FigS10/m4/m4.mat::fdata1"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata11",
+    "FigS10/m4/m4.mat::fdata11"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata12",
+    "FigS10/m4/m4.mat::fdata12"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata2",
+    "FigS10/m4/m4.mat::fdata2"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata3",
+    "FigS10/m4/m4.mat::fdata3"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata4",
+    "FigS10/m4/m4.mat::fdata4"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata5",
+    "FigS10/m4/m4.mat::fdata5"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata6",
+    "FigS10/m4/m4.mat::fdata6"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata7",
+    "FigS10/m4/m4.mat::fdata7"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata8",
+    "FigS10/m4/m4.mat::fdata8"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/c_t-type/tta.mat::fdata1",
+    "FigS10/t-type/tta.mat::fdata1"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/c_t-type/tta.mat::fdata2",
+    "FigS10/t-type/tta.mat::fdata2"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/c_t-type/tta.mat::fdata3",
+    "FigS10/t-type/tta.mat::fdata3"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/c_t-type/tta.mat::fdata4",
+    "FigS10/t-type/tta.mat::fdata4"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig6/c_t-type/tta.mat::fdata5",
+    "FigS10/t-type/tta.mat::fdata5"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": false,
+   "members": [
+    "Fig7/C1/TRPC1_3.mat::fdata1",
+    "Fig7/C1/TRPC1_3.mat::fdata2"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": false,
+   "members": [
+    "Fig7/C1/ctr0.mat::fdata2",
+    "Fig7/C1/ctr0.mat::fdata3"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": true,
+   "members": [
+    "Fig7/C1/ctr3.mat::fdata4",
+    "Fig7/P2/ctr3.mat::fdata4"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": false,
+   "members": [
+    "Fig7/P2/k2_0.mat::fdata1",
+    "Fig7/P2/k2_0.mat::fdata2"
+   ]
+  },
+  {
+   "size": 2,
+   "spans_files": false,
+   "members": [
+    "FigS7/extra er ca free.mat::fdata3",
+    "FigS7/extra er ca free.mat::fdata4"
+   ]
+  }
+ ],
+ "within_file_duplicates": [
+  {
+   "members": [
+    "Fig6/b_crispr_m4/m4.mat::fdata10",
+    "Fig6/b_crispr_m4/m4.mat::fdata9"
+   ]
+  },
+  {
+   "members": [
+    "Fig7/C1/TRPC1_3.mat::fdata1",
+    "Fig7/C1/TRPC1_3.mat::fdata2"
+   ]
+  },
+  {
+   "members": [
+    "Fig7/C1/ctr0.mat::fdata2",
+    "Fig7/C1/ctr0.mat::fdata3"
+   ]
+  },
+  {
+   "members": [
+    "Fig7/P2/k2_0.mat::fdata1",
+    "Fig7/P2/k2_0.mat::fdata2"
+   ]
+  },
+  {
+   "members": [
+    "FigS10/m4/m4.mat::fdata10",
+    "FigS10/m4/m4.mat::fdata9"
+   ]
+  },
+  {
+   "members": [
+    "FigS7/extra er ca free.mat::fdata3",
+    "FigS7/extra er ca free.mat::fdata4"
+   ]
+  }
+ ],
+ "file_pair_overlap": [
+  {
+   "file_a": "Fig6/b_crispr_m4/m4.mat",
+   "file_b": "FigS10/m4/m4.mat",
+   "shared_dishes": 11
+  },
+  {
+   "file_a": "Fig5/d_crispr_p1/ctr.mat",
+   "file_b": "Fig5/e_crispr_p2/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig5/d_crispr_p1/ctr.mat",
+   "file_b": "Fig6/b_crispr_m4/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig5/d_crispr_p1/ctr.mat",
+   "file_b": "FigS10/m4/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig5/e_crispr_p2/ctr.mat",
+   "file_b": "Fig6/b_crispr_m4/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig5/e_crispr_p2/ctr.mat",
+   "file_b": "FigS10/m4/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig6/b_crispr_m4/ctr.mat",
+   "file_b": "FigS10/m4/ctr.mat",
+   "shared_dishes": 7
+  },
+  {
+   "file_a": "Fig4/f_GsMtx/ctr.mat",
+   "file_b": "Fig6/c_t-type/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig4/f_GsMtx/ctr.mat",
+   "file_b": "FigS10/t-type/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig5/d_crispr_p1/ctr.mat",
+   "file_b": "FigS9/b_non targeting/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig5/e_crispr_p2/ctr.mat",
+   "file_b": "FigS9/b_non targeting/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig5/f_crispr_piezo/ctr.mat",
+   "file_b": "Fig5/g_crispr_c1/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig6/b_crispr_m4/ctr.mat",
+   "file_b": "FigS9/b_non targeting/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig6/c_t-type/ctr.mat",
+   "file_b": "FigS10/t-type/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig6/c_t-type/tta.mat",
+   "file_b": "FigS10/t-type/tta.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "FigS10/m4/ctr.mat",
+   "file_b": "FigS9/b_non targeting/ctr.mat",
+   "shared_dishes": 5
+  },
+  {
+   "file_a": "Fig5/f_crispr_piezo/ctr.mat",
+   "file_b": "FigS4/ctr.mat",
+   "shared_dishes": 3
+  },
+  {
+   "file_a": "Fig5/g_crispr_c1/ctr.mat",
+   "file_b": "FigS4/ctr.mat",
+   "shared_dishes": 3
+  },
+  {
+   "file_a": "Fig2/h-i_actin/ctr.mat",
+   "file_b": "Fig4/d_RR/ctr.mat",
+   "shared_dishes": 2
+  },
+  {
+   "file_a": "Fig5/c_crispr_m7/ctr.mat",
+   "file_b": "Fig5/d_crispr_p1/ctr.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "Fig5/c_crispr_m7/ctr.mat",
+   "file_b": "Fig5/e_crispr_p2/ctr.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "Fig5/c_crispr_m7/ctr.mat",
+   "file_b": "Fig6/b_crispr_m4/ctr.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "Fig5/c_crispr_m7/ctr.mat",
+   "file_b": "FigS10/m4/ctr.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "Fig7/C1/ctr3.mat",
+   "file_b": "Fig7/P2/ctr3.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "FigS5/e_spon_cytoD/10uM_fdata.mat",
+   "file_b": "FigS5/e_spon_cytoD/1uM_fdata.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "FigS5/e_spon_cytoD/10uM_fdata.mat",
+   "file_b": "FigS5/e_spon_cytoD/ctr_fdata.mat",
+   "shared_dishes": 1
+  },
+  {
+   "file_a": "FigS5/e_spon_cytoD/1uM_fdata.mat",
+   "file_b": "FigS5/e_spon_cytoD/ctr_fdata.mat",
+   "shared_dishes": 1
+  }
+ ],
+ "effective_n": {
+  "Fig1/d-h_responses/intensity/int12.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/intensity/int15.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/intensity/int3.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/intensity/int6.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/intensity/int9.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/pulse duration/PD0.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/pulse duration/PD100.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/pulse duration/PD200.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig1/d-h_responses/pulse duration/PD300.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig1/d-h_responses/pulse duration/PD400.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig2/c_temperature_mcherry/fdata_gcamp.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "Fig2/c_temperature_mcherry/fdata_mcherry.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "Fig2/d_degassing/ctr.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig2/d_degassing/deg.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig2/h-i_actin/ctr.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig2/h-i_actin/cyto.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig2/j_synaptic blocker/after.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig2/j_synaptic blocker/before.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig3/a-b_TTX/TTX.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig3/a-b_TTX/before.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig3/a-b_TTX/wash.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig3/c-e_voltage/Ace.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "Fig3/c-e_voltage/Ace_wo_Ca.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "Fig4/b-c_Gd/ctr.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig4/b-c_Gd/gd.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig4/b-c_Gd/wash.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig4/d_RR/ctr.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig4/d_RR/rr.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig4/e_sura/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig4/e_sura/sura.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "Fig4/f_GsMtx/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig4/f_GsMtx/gs.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig5/c_crispr_m7/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig5/c_crispr_m7/m7.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig5/d_crispr_p1/ctr.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "Fig5/d_crispr_p1/p1.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig5/e_crispr_p2/P2.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "Fig5/e_crispr_p2/ctr.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "Fig5/f_crispr_piezo/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig5/f_crispr_piezo/pie1.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig5/g_crispr_c1/c1.mat": {
+   "stored": 6,
+   "unique": 6
+  },
+  "Fig5/g_crispr_c1/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig6/b_crispr_m4/ctr.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "Fig6/b_crispr_m4/m4.mat": {
+   "stored": 12,
+   "unique": 11
+  },
+  "Fig6/c_t-type/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig6/c_t-type/tta.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/TRPC1_0.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig7/C1/TRPC1_12.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/TRPC1_15.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/TRPC1_3.mat": {
+   "stored": 5,
+   "unique": 4
+  },
+  "Fig7/C1/TRPC1_6.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/TRPC1_9.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/ctr0.mat": {
+   "stored": 3,
+   "unique": 2
+  },
+  "Fig7/C1/ctr12.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/ctr15.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig7/C1/ctr3.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/ctr6.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/C1/ctr9.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/ctr0.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig7/M4/ctr12.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/ctr15.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/ctr3.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/ctr6.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig7/M4/ctr9.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/m4_0.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig7/M4/m4_12.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/m4_15.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/m4_3.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/m4_6.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/M4/m4_9.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/ctr0.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "Fig7/P2/ctr12.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/ctr15.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/ctr3.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig7/P2/ctr6.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/ctr9.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig7/P2/k2_0.mat": {
+   "stored": 3,
+   "unique": 2
+  },
+  "Fig7/P2/k2_12.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "Fig7/P2/k2_15.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/k2_3.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/k2_6.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "Fig7/P2/k2_9.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "FigS1/a-b_TTX/ctr.mat": {
+   "stored": 6,
+   "unique": 6
+  },
+  "FigS1/a-b_TTX/ttx.mat": {
+   "stored": 6,
+   "unique": 6
+  },
+  "FigS1/c-g_pulsed/1.5khz_ctr.mat": {
+   "stored": 8,
+   "unique": 8
+  },
+  "FigS1/c-g_pulsed/1.5khz_p.mat": {
+   "stored": 8,
+   "unique": 8
+  },
+  "FigS1/c-g_pulsed/1khz_ctr.mat": {
+   "stored": 8,
+   "unique": 8
+  },
+  "FigS1/c-g_pulsed/1khz_p.mat": {
+   "stored": 8,
+   "unique": 8
+  },
+  "FigS1/c-g_pulsed/670khz.mat": {
+   "stored": 8,
+   "unique": 8
+  },
+  "FigS10/m4/ctr.mat": {
+   "stored": 7,
+   "unique": 7
+  },
+  "FigS10/m4/m4.mat": {
+   "stored": 12,
+   "unique": 11
+  },
+  "FigS10/t-type/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "FigS10/t-type/tta.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "FigS11/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "FigS11/v1.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "FigS3/fdata.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "FigS4/chirp.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "FigS4/ctr.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "FigS5/e_spon_cytoD/10uM_fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS5/e_spon_cytoD/1uM_fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS5/e_spon_cytoD/ctr_fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS6/a_voltage/Ace_saponin.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS6/b_voltage_spon/fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS6/c-d_spiking hek/spon_fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS6/c-d_spiking hek/stim_fdata.mat": {
+   "stored": 1,
+   "unique": 1
+  },
+  "FigS7/ER ca free.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "FigS7/ctr.mat": {
+   "stored": 3,
+   "unique": 3
+  },
+  "FigS7/extra ca free.mat": {
+   "stored": 4,
+   "unique": 4
+  },
+  "FigS7/extra er ca free.mat": {
+   "stored": 4,
+   "unique": 3
+  },
+  "FigS9/b_non targeting/ctr.mat": {
+   "stored": 5,
+   "unique": 5
+  },
+  "FigS9/b_non targeting/sc_ctr.mat": {
+   "stored": 6,
+   "unique": 6
+  }
+ },
+ "n_discrepancies": [
+  {
+   "file": "Fig1/d-h_responses/pulse duration/PD200.mat",
+   "published_n": 4,
+   "stored": 3,
+   "unique": 3,
+   "kind": "archive_has_fewer_than_published"
+  },
+  {
+   "file": "Fig3/c-e_voltage/Ace.mat",
+   "published_n": 4,
+   "stored": 1,
+   "unique": 1,
+   "kind": "archive_has_fewer_than_published"
+  },
+  {
+   "file": "Fig3/c-e_voltage/Ace_wo_Ca.mat",
+   "published_n": 2,
+   "stored": 1,
+   "unique": 1,
+   "kind": "archive_has_fewer_than_published"
+  },
+  {
+   "file": "Fig4/d_RR/ctr.mat",
+   "published_n": 3,
+   "stored": 4,
+   "unique": 4,
+   "kind": "archive_has_more_than_published"
+  },
+  {
+   "file": "Fig4/d_RR/rr.mat",
+   "published_n": 3,
+   "stored": 4,
+   "unique": 4,
+   "kind": "archive_has_more_than_published"
+  },
+  {
+   "file": "Fig6/b_crispr_m4/m4.mat",
+   "published_n": 12,
+   "stored": 12,
+   "unique": 11,
+   "kind": "duplicate_inflates_n"
+  }
+ ],
+ "qc_flag_counts": {
+  "baseline_drift": 14,
+  "broken_time_base": 5,
+  "nonfinite_samples": 3,
+  "baseline_window_too_short": 3
+ }
+}
