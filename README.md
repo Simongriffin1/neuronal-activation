@@ -3,8 +3,7 @@
 Quantitative characterization of sonogenetic actuator performance, built on
 publicly available experimental data.
 
-**Current state: Day 2 complete — published findings reproduced from source data.**
-No original scientific claims yet. Nothing in this repository contains synthetic or
+**Current state: Day 3 complete — independent characterisation and QC methods.** Nothing in this repository contains synthetic or
 simulated data.
 
 ## What this is
@@ -23,6 +22,8 @@ Start here:
   with it
 - [`docs/reproduction.md`](docs/reproduction.md) — 32 published statistics
   recomputed from source data: what reproduced, what did not, and why
+- [`docs/characterization.md`](docs/characterization.md) — the first results
+  this project measures that the paper does not
 
 ## Findings so far
 
@@ -64,6 +65,25 @@ do not imply are set out in `docs/data-inventory.md` §5.
 10. **Two discrepancies stand unresolved:** Fig 6c's paired t-test cannot be
     reproduced under any documented convention, and the Fig 7 TRPM4 series is
     non-monotonic in the deposit.
+
+### Day 3 — independent characterisation
+
+11. **The standard responder criterion is unusable here.** "Peak exceeds
+    baseline + 3 SD" flags 57% of *0 W/cm² sham* stimuli as responses — part
+    multiple-comparisons artefact, part spontaneous bursting. A time-locked test
+    against a within-dish null brings that to 0.07, and only then does a
+    dose-response in response probability become visible at all.
+12. **91% of the variance is trial-to-trial, not dish-to-dish** (ICC = 0.088
+    over 160 dishes and 800 stimulus repeats). The one-value-per-dish summary
+    discards the layer where almost all the variability lives, and this is why
+    averaging over stimuli was load-bearing in Day 2.
+13. **Doubling the response does not make it more reliable.** The constructs
+    raise amplitude 2.18× on average while changing per-trial reliability by
+    +0.015; in 5 of 15 construct × intensity pairs amplitude rose as
+    reliability fell. First support for Hypothesis 2; formal test is Day 4.
+14. **I50 is not identifiable for any construct** — no series saturates by
+    15 W/cm², so actuator "sensitivity" cannot be quantified as an EC50 from
+    these experiments.
 
 ## Layout
 

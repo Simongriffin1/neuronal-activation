@@ -49,6 +49,20 @@ PAPER_ONSET_FRACTION = 0.002
 #: Minimum R-square for a 4PL fit to be accepted (Methods: "R-square >0.95").
 PAPER_MIN_R2 = 0.95
 
+#: Threshold, in baseline SDs, for calling a sample part of a response.
+RESPONSE_SD_THRESHOLD = 3.0
+
+#: Seconds the signal must stay above that threshold for the excursion to count.
+#:
+#: Without this, "peak in the window exceeds baseline + 3 SD" is a comparison of
+#: the *maximum* of ~500 samples against a 3-sigma bound, which pure Gaussian
+#: noise clears about 48% of the time (tests/test_characterization.py). That is
+#: a multiple-comparisons artefact, not a property of the biology, and it is the
+#: larger part of why the naive criterion flags 40-80% of 0 W/cm2 sham stimuli.
+#: A real calcium transient is sustained over hundreds of milliseconds; a noise
+#: spike is one sample wide.
+MIN_SUSTAINED_S = 0.15
+
 
 @dataclass(frozen=True)
 class StimulusResponse:
@@ -73,12 +87,16 @@ class StimulusResponse:
     recovery_1e: float        # seconds from peak to 1/e of peak; NaN if no recovery
     recovery_baseline: float  # seconds from peak back within baseline + 2 SD
 
-    responded: bool           # peak exceeds baseline + 3 SD
+    responded: bool           # sustained excursion above baseline + 3 SD
+    responded_naive: bool     # peak alone exceeds baseline + 3 SD (see MIN_SUSTAINED_S)
     fit_rejected: bool
 
 
 def _four_param_logistic(t, bottom, top, t_half, slope):
-    return bottom + (top - bottom) / (1.0 + np.exp(-slope * (t - t_half)))
+    # Clipped so a steep fit cannot overflow; exp(+-700) already saturates the
+    # logistic to its asymptotes in double precision.
+    z = np.clip(-slope * (np.asarray(t, dtype=float) - t_half), -700.0, 700.0)
+    return bottom + (top - bottom) / (1.0 + np.exp(z))
 
 
 def _fit_4pl(t: np.ndarray, y: np.ndarray) -> tuple[np.ndarray | None, float]:
@@ -101,6 +119,19 @@ def _fit_4pl(t: np.ndarray, y: np.ndarray) -> tuple[np.ndarray | None, float]:
     ss_tot = float(((y - y.mean()) ** 2).sum())
     r2 = 1.0 - float((resid**2).sum()) / ss_tot if ss_tot > 0 else float("nan")
     return params, r2
+
+
+def _sustained_runs(mask: np.ndarray, min_samples: int) -> np.ndarray:
+    """Indices where ``mask`` is True for at least ``min_samples`` in a row."""
+    if mask.size == 0 or min_samples <= 1:
+        return np.flatnonzero(mask)
+    padded = np.concatenate(([False], mask, [False]))
+    edges = np.flatnonzero(padded[1:] != padded[:-1])
+    starts, ends = edges[0::2], edges[1::2]
+    keep = (ends - starts) >= min_samples
+    if not keep.any():
+        return np.array([], dtype=int)
+    return np.concatenate([np.arange(s, e) for s, e in zip(starts[keep], ends[keep])])
 
 
 def _time_base(tr: Trace, assumed_fs: float = 100.0) -> np.ndarray:
@@ -149,7 +180,18 @@ def stimulus_responses(
         peak_time = float(rt[k_peak])
         auc = float(np.trapezoid(ry, rt))
         snr = peak / b_sd if b_sd > 0 else float("nan")
-        responded = bool(b_sd > 0 and peak > 3.0 * b_sd)
+
+        # Naive criterion, kept only so the report can quantify how badly it
+        # fails; never used to gate anything downstream.
+        responded_naive = bool(b_sd > 0 and peak > RESPONSE_SD_THRESHOLD * b_sd)
+
+        # Sustained criterion: the signal must hold above threshold long enough
+        # to be a calcium transient rather than a noise sample.
+        dt = float(np.median(np.diff(rt))) if rt.size > 1 else 0.01
+        min_samples = max(int(round(MIN_SUSTAINED_S / dt)), 1) if dt > 0 else 1
+        above = _sustained_runs(ry > RESPONSE_SD_THRESHOLD * b_sd, min_samples) \
+            if b_sd > 0 else np.array([], dtype=int)
+        responded = bool(above.size > 0)
 
         # --- onset by 4PL fit, the paper's method ---------------------------
         # Fit over onset -> peak, the monotone rising phase the 4PL describes.
@@ -169,11 +211,9 @@ def stimulus_responses(
             _ = target
 
         # --- onset by threshold crossing, needing no fit ---------------------
-        onset_threshold = float("nan")
-        if b_sd > 0 and responded:
-            crossed = np.flatnonzero(ry > 3.0 * b_sd)
-            if crossed.size:
-                onset_threshold = float(rt[crossed[0]])
+        # Onset is the start of the first *sustained* excursion, so a single
+        # noise sample early in the window cannot set the latency.
+        onset_threshold = float(rt[above[0]]) if above.size else float("nan")
 
         # --- recovery --------------------------------------------------------
         recovery_1e = float("nan")
@@ -194,7 +234,8 @@ def stimulus_responses(
                 peak=peak, peak_time=peak_time, auc=auc, snr=snr,
                 onset_4pl=onset_4pl, onset_threshold=onset_threshold, r2_4pl=float(r2),
                 recovery_1e=recovery_1e, recovery_baseline=recovery_baseline,
-                responded=responded, fit_rejected=bool(fit_rejected),
+                responded=responded, responded_naive=responded_naive,
+                fit_rejected=bool(fit_rejected),
             )
         )
     return out
