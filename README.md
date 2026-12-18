@@ -3,8 +3,8 @@
 Quantitative characterization of sonogenetic actuator performance, built on
 publicly available experimental data.
 
-**Current state: Day 1 complete — data inventory and analysis plan.**
-No scientific results yet. Nothing in this repository contains synthetic or
+**Current state: Day 2 complete — published findings reproduced from source data.**
+No original scientific claims yet. Nothing in this repository contains synthetic or
 simulated data.
 
 ## What this is
@@ -21,8 +21,12 @@ Start here:
 - [`docs/analysis-plan.md`](docs/analysis-plan.md) — which questions the data
   can legitimately answer, and which of the project's hypotheses survive contact
   with it
+- [`docs/reproduction.md`](docs/reproduction.md) — 32 published statistics
+  recomputed from source data: what reproduced, what did not, and why
 
-## Day 1 findings
+## Findings so far
+
+### Day 1 — what the archive can answer
 
 1. Every trace in the deposit is **dish-averaged** over 50–300 cells. The
    single-cell layer was discarded before deposition, so the proposed
@@ -42,6 +46,24 @@ Start here:
 
 Each is reproducible from `scripts/run_audit.py`; the bounds on what they do and
 do not imply are set out in `docs/data-inventory.md` §5.
+
+### Day 2 — reproduction
+
+6. **Fig 7 is a sonogenetic actuator experiment** — overexpression of TRPC1,
+   TRPP2 and TRPM4 across six ultrasound intensities with matched controls. This
+   corrects the Day 1 claim that the archive holds no engineered actuator, and
+   it makes Fig 7 the dataset the rest of the project is built on.
+7. **The substance reproduces.** 15 of 23 published statistics pass outright,
+   3 more in direction. Every loss-of-function conclusion holds, and the TRPM4
+   knock-down result survives removal of the duplicated trace (p 0.0047 → 0.0076).
+8. **The paper's most consequential analytical choice is undocumented.** Whether
+   a dish's value is its first stimulus or the mean over five flips the verdict
+   on 13 of 23 targets. Averaging is the reading that reproduces the paper.
+9. **The published onset-time criterion is unusable as written** — read
+   literally it places response onset *before* the stimulus.
+10. **Two discrepancies stand unresolved:** Fig 6c's paired t-test cannot be
+    reproduced under any documented convention, and the Fig 7 TRPM4 series is
+    non-monotonic in the deposit.
 
 ## Layout
 
@@ -66,6 +88,7 @@ sha256sum -c data/raw/CHECKSUMS.txt
 unzip -q MOESM6.zip -d archive && rm -rf archive/__MACOSX
 
 python scripts/run_audit.py "archive/Raw D_NatC_averaged" --out reports
+python scripts/run_reproduction.py "archive/Raw D_NatC_averaged" --out reports
 python -m pytest tests -q
 ```
 

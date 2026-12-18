@@ -99,7 +99,20 @@ class Trace:
 
     @property
     def duration(self) -> float:
+        """Duration from the stored time base. Zero when that time base is broken."""
         return float(self.t[-1] - self.t[0]) if self.t.size else float("nan")
+
+    def effective_duration(self, assumed_fs: float = 100.0) -> float:
+        """Duration to analyse by.
+
+        Falls back to sample count / ``assumed_fs`` when the stored time base is
+        unusable, so that a trace with a broken time row is still analysed
+        instead of silently yielding no stimuli. The QC flag is raised either
+        way, so the substitution is always visible in ``reports/qc.csv``.
+        """
+        if self.time_base_is_valid():
+            return self.duration
+        return float(max(self.n_samples - 1, 0)) / assumed_fs
 
     def signal_digest(self) -> str:
         """SHA-1 of the signal bytes. Equal digests mean byte-identical traces."""
@@ -116,18 +129,24 @@ class Trace:
         """A clean time base at ``fs`` Hz, for traces whose stored one is broken."""
         return np.arange(self.n_samples, dtype=np.float64) / fs
 
-    def stim_times(self, assume_regular_grid: bool = True) -> tuple[float, ...]:
+    def stim_times(
+        self, assume_regular_grid: bool = True, assumed_fs: float = 100.0
+    ) -> tuple[float, ...]:
         """Stimulus onsets for this trace, inferred from its duration.
 
         The archive note gives two protocols: 5 stimuli (~120 s recordings) and
         10 stimuli (~220 s). Recordings that match neither get an empty tuple --
         those are spontaneous-activity or calibration recordings.
+
+        Uses :meth:`effective_duration`, so a trace whose stored time row is
+        broken still resolves to the right protocol.
         """
         five = STIM_TIMES_5 if assume_regular_grid else STIM_TIMES_5_AS_WRITTEN
         last_five, last_ten = five[-1], STIM_TIMES_10[-1]
-        if last_ten + 15.0 <= self.duration:
+        duration = self.effective_duration(assumed_fs)
+        if last_ten + 15.0 <= duration:
             return STIM_TIMES_10
-        if last_five + 15.0 <= self.duration:
+        if last_five + 15.0 <= duration:
             return five
         return ()
 

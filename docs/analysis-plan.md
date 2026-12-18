@@ -9,6 +9,16 @@ that exist.
 > How do you tell a genuinely effective sonogenetic actuator from one that
 > merely raises excitability or produces a larger calcium signal?
 
+> **Corrected on Day 2.** This section originally claimed the archive contains
+> no engineered actuator. That was wrong. **Fig 7 is a sonogenetic actuator
+> experiment** — hSyn-driven overexpression of TRPC1, TRPP2 and TRPM4 at six
+> ultrasound intensities against matched wild-type controls, with TRPV1
+> overexpression as a negative control in Fig S11. The paper's own conclusion is
+> that overexpression of these channels "can be used to sensitize neurons to
+> this form of stimulation". See `docs/reproduction.md` section 2. The paragraph
+> below is kept as written for the record; read it as applying to Fig 1-6, the
+> loss-of-function half of the paper.
+
 Yoo et al. (2022) is not a sonogenetics paper — it has no engineered actuator.
 It is a **mechanism** paper: CRISPR knock-downs and pharmacology dissecting how
 wild-type cortical neurons respond to focused ultrasound, plus one

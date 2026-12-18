@@ -48,11 +48,11 @@ Fig2/d_degassing/deg.mat::fdata1,Fig2,d_degassing,deg,Fig2/d_degassing/deg.mat,f
 Fig2/d_degassing/deg.mat::fdata2,Fig2,d_degassing,deg,Fig2/d_degassing/deg.mat,fdata2,12000,100.0,119.99,5,01023e9723181b48b5adfdc6b6f3c9065276c7f8
 Fig2/d_degassing/deg.mat::fdata3,Fig2,d_degassing,deg,Fig2/d_degassing/deg.mat,fdata3,12000,100.0,119.99,5,b9b8ed4335b3dc334ee893666c8e0d8b8a1d0cd1
 Fig2/d_degassing/deg.mat::fdata4,Fig2,d_degassing,deg,Fig2/d_degassing/deg.mat,fdata4,12000,100.0,119.99,5,04caa19e4bec1431a3f6a6becf5239c60932fc5b
-Fig2/h-i_actin/ctr.mat::fdata1,Fig2,h-i_actin,ctr,Fig2/h-i_actin/ctr.mat,fdata1,12000,nan,0.0,0,ad90a7ac29b6a11fb6241d96204cc3d934fb36b9
+Fig2/h-i_actin/ctr.mat::fdata1,Fig2,h-i_actin,ctr,Fig2/h-i_actin/ctr.mat,fdata1,12000,nan,0.0,5,ad90a7ac29b6a11fb6241d96204cc3d934fb36b9
 Fig2/h-i_actin/ctr.mat::fdata2,Fig2,h-i_actin,ctr,Fig2/h-i_actin/ctr.mat,fdata2,12000,100.0,119.99,5,f2f83ba94d330ec26aa9515a85776231757fbec7
 Fig2/h-i_actin/ctr.mat::fdata3,Fig2,h-i_actin,ctr,Fig2/h-i_actin/ctr.mat,fdata3,12000,100.0,119.99,5,dc6bd690e244916d9d91d0a5a3bd7cf78579fcea
-Fig2/h-i_actin/cyto.mat::fdata1,Fig2,h-i_actin,cyto,Fig2/h-i_actin/cyto.mat,fdata1,12000,nan,0.0,0,998ea4c17dcd122e910b4591aaa4038a7818a9f6
-Fig2/h-i_actin/cyto.mat::fdata2,Fig2,h-i_actin,cyto,Fig2/h-i_actin/cyto.mat,fdata2,12000,nan,0.0,0,06721a4d8587b58aac831988ed8eb11d330c7271
+Fig2/h-i_actin/cyto.mat::fdata1,Fig2,h-i_actin,cyto,Fig2/h-i_actin/cyto.mat,fdata1,12000,nan,0.0,5,998ea4c17dcd122e910b4591aaa4038a7818a9f6
+Fig2/h-i_actin/cyto.mat::fdata2,Fig2,h-i_actin,cyto,Fig2/h-i_actin/cyto.mat,fdata2,12000,nan,0.0,5,06721a4d8587b58aac831988ed8eb11d330c7271
 Fig2/h-i_actin/cyto.mat::fdata3,Fig2,h-i_actin,cyto,Fig2/h-i_actin/cyto.mat,fdata3,12000,100.0,119.99,5,eb7015d60c02df95056f46954868e9b1ef95a37a
 Fig2/j_synaptic blocker/after.mat::fdata1,Fig2,j_synaptic blocker,after,Fig2/j_synaptic blocker/after.mat,fdata1,12000,100.0,119.99,5,e4a4479c7ab08fc2cbb69fefeaacd31ead0f52fb
 Fig2/j_synaptic blocker/after.mat::fdata2,Fig2,j_synaptic blocker,after,Fig2/j_synaptic blocker/after.mat,fdata2,12000,100.0,119.99,5,2851a36f5b620f8cb6bd606d378198d41b70763f
@@ -160,7 +160,7 @@ Fig5/g_crispr_c1/c1.mat::fdata1,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdat
 Fig5/g_crispr_c1/c1.mat::fdata2,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata2,12000,100.0,119.99,5,9b025c81612b76c89a4d8a7fba070c4d6e9be008
 Fig5/g_crispr_c1/c1.mat::fdata3,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata3,12000,100.0,119.99,5,82b53732550d60235228f238256c89eca2f6146c
 Fig5/g_crispr_c1/c1.mat::fdata4,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata4,12000,100.0,119.99,5,7c9ad3c4947ff4ff5ca00332b82589bc5ed4674e
-Fig5/g_crispr_c1/c1.mat::fdata5,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata5,12000,nan,0.0,0,ed1e72bacf3d88ac7f4c7f1232d3cbff9fde3e77
+Fig5/g_crispr_c1/c1.mat::fdata5,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata5,12000,nan,0.0,5,ed1e72bacf3d88ac7f4c7f1232d3cbff9fde3e77
 Fig5/g_crispr_c1/c1.mat::fdata6,Fig5,g_crispr_c1,c1,Fig5/g_crispr_c1/c1.mat,fdata6,12000,100.0,119.99,5,7c76ab32d25d00861b30ca7532f0f83e5bbe8bd1
 Fig5/g_crispr_c1/ctr.mat::fdata1,Fig5,g_crispr_c1,ctr,Fig5/g_crispr_c1/ctr.mat,fdata1,12000,100.0,119.99,5,cfc5a8f2604ba02b08c0a8ac78ac51c35765e708
 Fig5/g_crispr_c1/ctr.mat::fdata2,Fig5,g_crispr_c1,ctr,Fig5/g_crispr_c1/ctr.mat,fdata2,12000,100.0,119.99,5,a943c3581e5893b540c565840733306106e80cd1

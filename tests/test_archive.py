@@ -149,3 +149,18 @@ def test_qc_flags_baseline_drift(tmp_path):
 
 def test_qc_clean_trace_has_no_flags(archive):
     assert qc_trace(load_file(archive, "Fig5/a/ctr.mat")[1]).flags == ()
+
+
+def test_broken_time_base_still_resolves_stimulus_protocol(tmp_path):
+    """Regression: a broken time row must not silently drop the trace from analysis."""
+    root = tmp_path / "a"
+    _write(str(root / "Fig5" / "kd.mat"), fdata1=_trace(seed=1, broken_time=True))
+    tr = load_file(str(root), "Fig5/kd.mat")[0]
+    assert tr.duration == 0.0                      # stored time base is unusable
+    assert tr.effective_duration() == pytest.approx(119.99)
+    assert tr.stim_times() == STIM_TIMES_5         # protocol still resolved
+
+
+def test_effective_duration_matches_duration_when_time_base_is_good(archive):
+    tr = load_file(archive, "Fig5/a/ctr.mat")[0]
+    assert tr.effective_duration() == pytest.approx(tr.duration)

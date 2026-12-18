@@ -1,0 +1,1290 @@
+[
+ {
+  "section": "Dose-response (Fig 1)",
+  "target": "Fig1d intensity-response (AUC)",
+  "test": "anova",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0001,
+  "published_n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_unique": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "3",
+   "6",
+   "9",
+   "12",
+   "15"
+  ],
+  "means": [
+   7.2834,
+   16.9095,
+   22.5745,
+   40.2,
+   48.2585
+  ],
+  "sems": [
+   5.495,
+   2.9634,
+   5.2526,
+   5.917,
+   8.8257
+  ],
+  "p": 0.0012255383768497979,
+  "p_unique": 0.0012255383768497979,
+  "statistic": 7.914296032851708,
+  "verdict": "pass_direction_only",
+  "note": "legend states p < 0.0001; 1e-4 is used as the bound"
+ },
+ {
+  "section": "Dose-response (Fig 1)",
+  "target": "Fig1e pulse-duration-response (AUC)",
+  "test": "anova",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0001,
+  "published_n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n": [
+   4,
+   4,
+   3,
+   4,
+   4
+  ],
+  "n_unique": [
+   4,
+   4,
+   3,
+   4,
+   4
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "0",
+   "100",
+   "200",
+   "300",
+   "400"
+  ],
+  "means": [
+   3.6716,
+   12.5779,
+   25.232,
+   13.087,
+   32.2928
+  ],
+  "sems": [
+   2.3071,
+   2.5227,
+   4.0,
+   2.5161,
+   2.7634
+  ],
+  "p": 2.6610855239894123e-05,
+  "p_unique": 2.6610855239894123e-05,
+  "statistic": 17.23621091142261,
+  "verdict": "PASS",
+  "note": "PD200 holds 3 dishes, not the 4 the legend states"
+ },
+ {
+  "section": "Dose-response (Fig 1)",
+  "target": "Fig1g onset time vs intensity",
+  "test": "anova",
+  "metric": "onset_threshold",
+  "dish_rule": "first",
+  "published_p": 0.0117,
+  "published_n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_unique": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "3",
+   "6",
+   "9",
+   "12",
+   "15"
+  ],
+  "means": [
+   1.8676,
+   0.7426,
+   0.8701,
+   0.6976,
+   0.3551
+  ],
+  "sems": [
+   0.4049,
+   0.0968,
+   0.0818,
+   0.0836,
+   0.057
+  ],
+  "p": 0.0008457729003398587,
+  "p_unique": 0.0008457729003398587,
+  "statistic": 8.5381823159079,
+  "verdict": "pass_direction_only",
+  "note": "published onset uses a 4PL fit; see docs/reproduction.md on why the literal reading of that criterion is unusable"
+ },
+ {
+  "section": "Dose-response (Fig 1)",
+  "target": "Fig1h time to peak vs intensity",
+  "test": "anova",
+  "metric": "peak_time",
+  "dish_rule": "first",
+  "published_p": 0.019,
+  "published_n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_unique": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "3",
+   "6",
+   "9",
+   "12",
+   "15"
+  ],
+  "means": [
+   2.9826,
+   1.7526,
+   1.7626,
+   1.6726,
+   1.4101
+  ],
+  "sems": [
+   0.6352,
+   0.1068,
+   0.0626,
+   0.0807,
+   0.0323
+  ],
+  "p": 0.01486829001312145,
+  "p_unique": 0.01486829001312145,
+  "statistic": 4.406895035183736,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig4d ruthenium red",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.693,
+  "published_n": [
+   3,
+   3
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "n_unique": [
+   4,
+   4
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "ctr",
+   "RR"
+  ],
+  "means": [
+   22.1831,
+   30.1834
+  ],
+  "sems": [
+   3.2979,
+   7.4849
+  ],
+  "p": 0.3657910075177727,
+  "p_unique": 0.3657910075177727,
+  "statistic": -0.9781165432885718,
+  "verdict": "PASS",
+  "note": "deposit holds 4 dishes per group, not 3"
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig4e suramin",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.5159,
+  "published_n": [
+   5,
+   7
+  ],
+  "n": [
+   5,
+   7
+  ],
+  "n_unique": [
+   5,
+   7
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "ctr",
+   "suramin"
+  ],
+  "means": [
+   19.9054,
+   19.9245
+  ],
+  "sems": [
+   6.3752,
+   3.5121
+  ],
+  "p": 0.9978019929347939,
+  "p_unique": 0.9978019929347939,
+  "statistic": -0.002824419069843691,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig4f GsMTx4",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "ctr",
+   "GsMTx4"
+  ],
+  "means": [
+   20.2281,
+   17.3571
+  ],
+  "sems": [
+   2.8581,
+   3.9698
+  ],
+  "p": 0.5734434864698329,
+  "p_unique": 0.5734434864698329,
+  "statistic": 0.5869196246665471,
+  "verdict": "no_published_p",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig5c TRPM7 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM7 KD"
+  ],
+  "means": [
+   12.1913,
+   10.5879
+  ],
+  "sems": [
+   1.7941,
+   2.7023
+  ],
+  "p": 0.634367005964662,
+  "p_unique": 0.634367005964662,
+  "statistic": 0.4943197369062748,
+  "verdict": "no_published_p",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig5d TRPP1 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0208,
+  "published_n": [
+   7,
+   5
+  ],
+  "n": [
+   7,
+   5
+  ],
+  "n_unique": [
+   7,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPP1 KD"
+  ],
+  "means": [
+   13.8354,
+   9.3982
+  ],
+  "sems": [
+   3.174,
+   0.916
+  ],
+  "p": 0.2798500686188931,
+  "p_unique": 0.2798500686188931,
+  "statistic": 1.1425323309152944,
+  "verdict": "FAIL_crosses_alpha",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig5e TRPP2 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0084,
+  "published_n": [
+   7,
+   7
+  ],
+  "n": [
+   7,
+   7
+  ],
+  "n_unique": [
+   7,
+   7
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPP2 KD"
+  ],
+  "means": [
+   13.8354,
+   7.0507
+  ],
+  "sems": [
+   3.174,
+   1.5973
+  ],
+  "p": 0.08040127950579476,
+  "p_unique": 0.08040127950579476,
+  "statistic": 1.9094261977669653,
+  "verdict": "FAIL_crosses_alpha",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig5f Piezo1 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.3727,
+  "published_n": [
+   5,
+   3
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "n_unique": [
+   5,
+   3
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "Piezo1 KD"
+  ],
+  "means": [
+   34.7216,
+   39.6732
+  ],
+  "sems": [
+   2.3417,
+   5.4482
+  ],
+  "p": 0.3653729921681878,
+  "p_unique": 0.3653729921681878,
+  "statistic": -0.9790334967278139,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig5g TRPC1 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0232,
+  "published_n": [
+   5,
+   6
+  ],
+  "n": [
+   5,
+   6
+  ],
+  "n_unique": [
+   5,
+   6
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPC1 KD"
+  ],
+  "means": [
+   34.7216,
+   27.743
+  ],
+  "sems": [
+   2.3417,
+   7.0878
+  ],
+  "p": 0.41217860009054824,
+  "p_unique": 0.41217860009054824,
+  "statistic": 0.8598707925604078,
+  "verdict": "FAIL_crosses_alpha",
+  "note": ""
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig6b TRPM4 KD",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0024,
+  "published_n": [
+   7,
+   12
+  ],
+  "n": [
+   7,
+   12
+  ],
+  "n_unique": [
+   7,
+   11
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM4 KD"
+  ],
+  "means": [
+   13.8354,
+   8.1957
+  ],
+  "sems": [
+   3.174,
+   1.5307
+  ],
+  "p": 0.08855487870361245,
+  "p_unique": 0.10248063232223309,
+  "statistic": 1.8066210175095692,
+  "verdict": "FAIL_crosses_alpha",
+  "note": "deposit holds 11 unique dishes behind the nominal n of 12"
+ },
+ {
+  "section": "Loss of function: knock-down and pharmacology (Fig 4-6)",
+  "target": "Fig6c TTA-P2",
+  "test": "paired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0331,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "before",
+   "TTA-P2"
+  ],
+  "means": [
+   20.2281,
+   13.2865
+  ],
+  "sems": [
+   2.8581,
+   4.1212
+  ],
+  "p": 0.3565885268828777,
+  "p_unique": 0.3565885268828777,
+  "statistic": 1.0411673093919085,
+  "verdict": "FAIL_crosses_alpha",
+  "note": ""
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 0 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   3,
+   3
+  ],
+  "n_unique": [
+   2,
+   3
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   14.4825,
+   -5.1563
+  ],
+  "sems": [
+   8.7974,
+   17.368
+  ],
+  "p": 0.3701709217876438,
+  "p_unique": 0.398617486425979,
+  "statistic": 1.0087261879441392,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 3 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   4
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   5.3453,
+   18.753
+  ],
+  "sems": [
+   4.5348,
+   2.0127
+  ],
+  "p": 0.026973060923983116,
+  "p_unique": 0.059757537839159006,
+  "statistic": -2.702413060868744,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 6 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "n_unique": [
+   4,
+   5
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   11.7875,
+   58.1299
+  ],
+  "sems": [
+   3.3493,
+   21.3538
+  ],
+  "p": 0.09920862950723969,
+  "p_unique": 0.09920862950723969,
+  "statistic": -1.8999821091954516,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 9 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   14.8054,
+   24.7335
+  ],
+  "sems": [
+   4.0141,
+   9.3881
+  ],
+  "p": 0.3593473945107478,
+  "p_unique": 0.3593473945107478,
+  "statistic": -0.97236530020327,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 12 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0316,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   19.3856,
+   28.8339
+  ],
+  "sems": [
+   4.6704,
+   15.1664
+  ],
+  "p": 0.5680399806568921,
+  "p_unique": 0.5680399806568921,
+  "statistic": -0.5953886194317136,
+  "verdict": "FAIL_crosses_alpha",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPC1 OE @ 15 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0369,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "n_unique": [
+   4,
+   5
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPC1 OE"
+  ],
+  "means": [
+   27.8518,
+   36.8476
+  ],
+  "sems": [
+   10.6547,
+   11.7442
+  ],
+  "p": 0.5976628179852214,
+  "p_unique": 0.5976628179852214,
+  "statistic": -0.5527066835914073,
+  "verdict": "FAIL_crosses_alpha",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 0 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   3,
+   3
+  ],
+  "n_unique": [
+   3,
+   2
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   20.8661,
+   -7.6985
+  ],
+  "sems": [
+   11.4446,
+   2.8283
+  ],
+  "p": 0.0725274013905943,
+  "p_unique": 0.141493610865825,
+  "statistic": 2.4230002223245983,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 3 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "n_unique": [
+   4,
+   5
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   7.033,
+   1.0077
+  ],
+  "sems": [
+   2.7107,
+   4.6618
+  ],
+  "p": 0.33321687341000555,
+  "p_unique": 0.33321687341000555,
+  "statistic": 1.0393209111033772,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 6 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0855,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   -28.5651,
+   55.2631
+  ],
+  "sems": [
+   28.645,
+   40.8891
+  ],
+  "p": 0.13164771221054425,
+  "p_unique": 0.13164771221054425,
+  "statistic": -1.6790986261939715,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 9 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0795,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   4,
+   3
+  ],
+  "n_unique": [
+   4,
+   3
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   25.7457,
+   9.3743
+  ],
+  "sems": [
+   1.5801,
+   10.5996
+  ],
+  "p": 0.130681896995374,
+  "p_unique": 0.130681896995374,
+  "statistic": 1.806368028478737,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 12 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0105,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   4
+  ],
+  "n_unique": [
+   5,
+   4
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   25.6032,
+   9.89
+  ],
+  "sems": [
+   2.0387,
+   5.2482
+  ],
+  "p": 0.018658185715321154,
+  "p_unique": 0.018658185715321154,
+  "statistic": 3.047141783387496,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPP2 OE @ 15 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0127,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPP2 OE"
+  ],
+  "means": [
+   23.7872,
+   32.9242
+  ],
+  "sems": [
+   5.875,
+   8.2364
+  ],
+  "p": 0.3928359383801471,
+  "p_unique": 0.3928359383801471,
+  "statistic": -0.9031342182274268,
+  "verdict": "FAIL_crosses_alpha",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 0 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": null,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   3,
+   3
+  ],
+  "n_unique": [
+   3,
+   3
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   8.5822,
+   23.9452
+  ],
+  "sems": [
+   0.949,
+   16.7073
+  ],
+  "p": 0.4105358966724398,
+  "p_unique": 0.4105358966724398,
+  "statistic": -0.918059061988644,
+  "verdict": "no_published_p",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 3 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0815,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   -33.118,
+   36.7742
+  ],
+  "sems": [
+   22.2604,
+   23.494
+  ],
+  "p": 0.06283799387013929,
+  "p_unique": 0.06283799387013929,
+  "statistic": -2.159503456015098,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 6 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0578,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "n_unique": [
+   4,
+   5
+  ],
+  "n_matches_legend": false,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   0.7274,
+   35.6542
+  ],
+  "sems": [
+   5.7696,
+   21.634
+  ],
+  "p": 0.20586492653712346,
+  "p_unique": 0.20586492653712346,
+  "statistic": -1.3943586233725007,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 9 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0317,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   64.195,
+   51.9269
+  ],
+  "sems": [
+   15.1226,
+   36.8992
+  ],
+  "p": 0.7662114167535525,
+  "p_unique": 0.7662114167535525,
+  "statistic": 0.307642205718844,
+  "verdict": "FAIL_crosses_alpha",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 12 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0114,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   40.7514,
+   92.0575
+  ],
+  "sems": [
+   5.4855,
+   16.8259
+  ],
+  "p": 0.019920455523219513,
+  "p_unique": 0.019920455523219513,
+  "statistic": -2.899058064177496,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ },
+ {
+  "section": "Gain of function: candidate actuators (Fig 7)",
+  "target": "Fig7 TRPM4 OE @ 15 W/cm2",
+  "test": "unpaired_t",
+  "metric": "auc",
+  "dish_rule": "first",
+  "published_p": 0.0841,
+  "published_n": [
+   5,
+   5
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "n_unique": [
+   5,
+   5
+  ],
+  "n_matches_legend": true,
+  "group_labels": [
+   "wt",
+   "TRPM4 OE"
+  ],
+  "means": [
+   51.7156,
+   110.4765
+  ],
+  "sems": [
+   12.8873,
+   24.3419
+  ],
+  "p": 0.06544260407872259,
+  "p_unique": 0.06544260407872259,
+  "statistic": -2.133429293111854,
+  "verdict": "PASS",
+  "note": "legend states n = 5 per group throughout the series"
+ }
+]
