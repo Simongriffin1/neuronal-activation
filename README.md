@@ -109,12 +109,32 @@ do not imply are set out in `docs/data-inventory.md` §5.
     Fig 7f's sub-100 ms TRPM4 onset, are its least secure results. Amplitude is
     clean.
 
+## The workbench (Day 5)
+
+`app/` is a static, dependency-free page that reads the exported bundle:
+a construct scorecard, the amplitude-versus-reliability plot, dose-response
+curves, the three detection rules side by side, and a dish explorer with every
+deposited recording, its per-stimulus metrics and its QC flags. Live copy:
+<https://claude.ai/artifact/KdxHaqgjJ2wBEW8ApoUtFB>.
+
+```bash
+python scripts/export_app_data.py "archive/Raw D_NatC_averaged" --out app
+python -m http.server --directory app 8000
+```
+
+It reports what the recordings support and nothing more: the sham false-positive
+rate sits beside every response-probability figure, intervals are shown rather
+than stars, n is given as dishes *and* as unique dishes wherever the deposit
+duplicates one, and the caveat panel states what the archive cannot answer at
+any sample size.
+
 ## Layout
 
 ```
 src/sonochar/   analysis library
 scripts/        entry points
-docs/           inventory, analysis plan
+app/            static workbench + exported analysis bundle
+docs/           inventory, analysis plan, reproduction, characterisation, hypothesis tests
 reports/        generated outputs (CSV/JSON), regenerable
 data/raw/       checksums only; the 192 MB archive is not committed
 tests/          unit tests

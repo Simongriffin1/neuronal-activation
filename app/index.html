@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuator characterisation</title>
+<meta name="claude:search" content="A workbench for judging ultrasound-responsive ion channel constructs in cultured cortical neurons, built on the public source data of Yoo et al. 2022. It shows a scorecard per construct, dose-response curves, an amplitude-versus-reliability plot, a responder-detector comparison, and a dish explorer with per-stimulus metrics and quality-control flags. Reads as a precise, typographic lab instrument in ink and paper tones with blue and orange data marks. Also called a sonogenetics actuator dashboard or calcium imaging characterisation tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a reading column of findings with a full-width instrument panel
+   below it. Chrome is strictly neutral so that the only hues on the page are
+   data; selection reads as ink-on-paper inversion, never as a colour. */
+:root {
+  color-scheme: light;
+  --paper:       #fbfcfd;
+  --panel:       #ffffff;
+  --rule:        #dfe4ea;
+  --rule-soft:   #eef1f5;
+  --ink:         #10151c;
+  --ink-dim:     #5a6472;
+  --ink-faint:   #8d96a3;
+
+  --s1: #257de0;   /* control / wild type */
+  --s2: #f47230;   /* construct */
+  --s3: #00b894;   /* third series, detector comparison */
+  --warning:  #fbb315;
+  --critical: #dc3c3d;
+  --good:     #0aac23;
+
+  --display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow: 0 1px 2px rgba(16,21,28,.05), 0 8px 24px -16px rgba(16,21,28,.2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper:     #14181d;
+    --panel:     #1b2026;
+    --rule:      #2e353e;
+    --rule-soft: #232a31;
+    --ink:       #e9edf2;
+    --ink-dim:   #9aa5b3;
+    --ink-faint: #6d7684;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:     #14181d;
+  --panel:     #1b2026;
+  --rule:      #2e353e;
+  --rule-soft: #232a31;
+  --ink:       #e9edf2;
+  --ink-dim:   #9aa5b3;
+  --ink-faint: #6d7684;
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  font-feature-settings: "kern" 1;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+a { color: inherit; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.read { max-width: 68ch; }
+
+/* ---------- masthead ---------- */
+header.masthead { border-bottom: 1px solid var(--rule); background: var(--panel); }
+.masthead .wrap { padding-top: 36px; padding-bottom: 28px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+}
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.08; letter-spacing: -.015em; }
+.standfirst { margin-top: 14px; color: var(--ink-dim); font-size: 17px; max-width: 64ch; }
+.provenance {
+  margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 10px;
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+}
+.chip {
+  border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px;
+  background: var(--paper); white-space: nowrap;
+}
+.chip b { font-weight: 500; color: var(--ink); }
+
+/* ---------- sections ---------- */
+section { padding: 52px 0 8px; }
+section + section { border-top: 1px solid var(--rule-soft); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.sec-num {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-faint);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 1px 7px;
+}
+h2 { font-size: clamp(21px, 2.6vw, 27px); letter-spacing: -.01em; }
+.lede { color: var(--ink-dim); margin: 12px 0 26px; }
+.lede.read p { margin: 0 0 11px; }
+.lede p:last-child { margin-bottom: 0; }
+
+/* ---------- finding tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.tile { background: var(--panel); padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.tile .label { font-size: 12.5px; color: var(--ink-dim); line-height: 1.35; }
+.tile .big { font-family: var(--mono); font-size: 30px; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+.tile .sub { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
+.tile.flag .big { color: var(--critical); }
+
+/* ---------- panels ---------- */
+.panel {
+  background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 10px; box-shadow: var(--shadow); overflow: hidden;
+}
+.panel-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--rule-soft);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.panel-head h3 { font-size: 15.5px; font-family: var(--body); font-weight: 600; }
+.panel-head .hint { font-size: 12.5px; color: var(--ink-faint); margin-left: auto; }
+.panel-body { padding: 18px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.seg button {
+  font: inherit; font-size: 13px; padding: 6px 13px; border: 0; cursor: pointer;
+  background: transparent; color: var(--ink-dim); border-right: 1px solid var(--rule-soft);
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--rule-soft); color: var(--ink); }
+.ctl-label { font-size: 12px; color: var(--ink-faint); font-family: var(--mono);
+  text-transform: uppercase; letter-spacing: .08em; }
+button.ghost {
+  font: inherit; font-size: 13px; padding: 6px 13px; cursor: pointer;
+  background: var(--panel); color: var(--ink-dim);
+  border: 1px solid var(--rule); border-radius: 8px;
+}
+button.ghost:hover { background: var(--rule-soft); color: var(--ink); }
+
+/* ---------- legend ---------- */
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-dim); }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+/* ---------- tables ---------- */
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--ink-faint); font-weight: 500; border-bottom: 1px solid var(--rule);
+  position: sticky; top: 0; background: var(--panel); z-index: 1;
+}
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th.sortable:hover { color: var(--ink); }
+tbody tr:hover { background: var(--rule-soft); }
+td .num { font-size: 12.5px; }
+.ci { color: var(--ink-faint); font-size: 11.5px; }
+tbody tr.is-sham td { color: var(--ink-faint); font-style: italic; }
+
+/* ---------- status pills ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+  font-family: var(--mono); padding: 2px 8px; border-radius: 999px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.pill.ok { color: var(--good); }
+.pill.warn { color: var(--warning); }
+.pill.bad { color: var(--critical); }
+.pill.mute { color: var(--ink-faint); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+/* ---------- charts ---------- */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+figure { margin: 0; }
+figcaption { font-size: 12.5px; color: var(--ink-dim); margin-top: 10px; line-height: 1.45; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); fill: var(--ink-dim); }
+.ax-line { stroke: var(--rule); stroke-width: 1; }
+.grid-line { stroke: var(--rule-soft); stroke-width: 1; }
+.tick { font-size: 10px; fill: var(--ink-faint); }
+.axis-title { font-size: 10.5px; fill: var(--ink-faint); }
+.mark-label { font-size: 11px; font-weight: 500; }
+.hit { fill: transparent; cursor: crosshair; }
+
+.tooltip {
+  position: fixed; z-index: 60; pointer-events: none; opacity: 0;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: var(--shadow); padding: 9px 11px; font-size: 12px;
+  min-width: 140px; transition: opacity .09s linear;
+}
+.tooltip.on { opacity: 1; }
+.tooltip .tt-title { font-weight: 600; margin-bottom: 5px; font-size: 12.5px; }
+.tooltip .tt-row { display: flex; gap: 12px; justify-content: space-between; }
+.tooltip .tt-row span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- explorer ---------- */
+.explorer { display: grid; grid-template-columns: 290px 1fr; gap: 0; }
+.dish-list { border-right: 1px solid var(--rule-soft); max-height: 620px; overflow-y: auto; }
+.dish-row {
+  width: 100%; text-align: left; font: inherit; background: transparent; cursor: pointer;
+  border: 0; border-bottom: 1px solid var(--rule-soft); padding: 11px 16px;
+  display: flex; align-items: center; gap: 10px; color: var(--ink);
+}
+.dish-row:hover { background: var(--rule-soft); }
+.dish-row[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.dish-row[aria-current="true"] .dish-meta { color: var(--paper); opacity: .72; }
+.dish-name { font-family: var(--mono); font-size: 12.5px; }
+.dish-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-left: auto; }
+.dish-detail { padding: 18px; min-width: 0; }
+.detail-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.detail-head h3 { font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.metric-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule-soft); border: 1px solid var(--rule-soft);
+  border-radius: 8px; overflow: hidden; margin: 16px 0;
+}
+.metric { background: var(--panel); padding: 10px 12px; }
+.metric .k { font-size: 10.5px; font-family: var(--mono); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--ink-faint); }
+.metric .v { font-family: var(--mono); font-size: 17px; margin-top: 2px; }
+.metric .u { font-size: 11px; color: var(--ink-faint); }
+.flags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+
+.note {
+  border-left: 2px solid var(--warning); padding: 2px 0 2px 14px;
+  font-size: 13px; color: var(--ink-dim); margin: 16px 0;
+}
+.note.critical { border-left-color: var(--critical); }
+.note strong { color: var(--ink); font-weight: 600; }
+
+.caveats { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; }
+.caveat h3 { font-family: var(--body); font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.caveat p { margin: 0; font-size: 13px; color: var(--ink-dim); }
+.caveat .verdict {
+  font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  margin-bottom: 8px; display: inline-block;
+}
+.v-firm { color: var(--good); }
+.v-no { color: var(--critical); }
+.v-part { color: var(--warning); }
+
+footer { border-top: 1px solid var(--rule); margin-top: 48px; padding: 28px 0 56px;
+  color: var(--ink-faint); font-size: 12.5px; }
+footer a { color: var(--ink-dim); }
+.loading { color: var(--ink-faint); font-family: var(--mono); font-size: 12.5px; padding: 28px 0; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .explorer { grid-template-columns: 1fr; }
+  .dish-list { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 260px; }
+}
+@media (max-width: 460px) {
+  .tiles { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-palette="#257de0,#f47230,#00b894">
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Sonogenetic actuator characterisation</div>
+    <h1>What makes an ultrasound actuator good, and what only makes it loud</h1>
+    <p class="standfirst">
+      An independent re-analysis of the source data from Yoo et al. (2022), asking whether
+      a construct that produces a bigger calcium response is actually a better actuator.
+      Every number here is computed from the deposited recordings.
+    </p>
+    <div class="provenance">
+      <span class="chip">Source <b>Yoo et al. 2022, <i>Nat Commun</i> 13:493</b></span>
+      <span class="chip">Dishes <b id="pv-dishes">245</b></span>
+      <span class="chip">Conditions <b id="pv-conds">50</b></span>
+      <span class="chip">Stimulus repeats <b id="pv-trials">—</b></span>
+      <span class="chip">Traces shown at <b>20 Hz</b> of <b>100 Hz</b> native</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 ---------------------------------------------------------------- -->
+  <section id="findings">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What the data say</h2></div>
+    <div class="lede read">
+      <p>
+        Three channels — TRPC1, TRPP2 and TRPM4 — were overexpressed in cortical neurons and
+        stimulated with focused ultrasound at six intensities, each against a matched
+        wild-type control. The constructs reliably make the calcium response larger. They do
+        not make the neuron more likely to respond.
+      </p>
+    </div>
+    <div class="tiles">
+      <div class="tile">
+        <div class="label">Response amplitude, construct vs wild type</div>
+        <div class="big">1.95×</div>
+        <div class="sub">p = 3.3 × 10⁻⁵ · 15 pairs</div>
+      </div>
+      <div class="tile">
+        <div class="label">Change in per-trial reliability</div>
+        <div class="big">+0.015</div>
+        <div class="sub">95% CI −0.080 to +0.110</div>
+      </div>
+      <div class="tile flag">
+        <div class="label">Naive responder criterion, false positives on 0 W/cm² sham</div>
+        <div class="big">57%</div>
+        <div class="sub">7% once time-locked to a within-dish null</div>
+      </div>
+      <div class="tile">
+        <div class="label">Variance that is trial-to-trial, not dish-to-dish</div>
+        <div class="big">&gt;95%</div>
+        <div class="sub">median within-condition ICC 0.000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------- -->
+  <section id="scorecard">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Construct scorecard</h2></div>
+    <div class="lede read">
+      <p>
+        Every manipulation in the deposit, scored on what the recordings can support.
+        Gain-of-function rows are read at the strongest stimulus tested (15 W/cm²);
+        loss-of-function rows are single comparisons. Amplitude is the change in
+        area under the curve over the 5 s after onset. Reliability is the fraction
+        of stimuli producing a response distinguishable from that dish's own
+        spontaneous activity.
+      </p>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>All manipulations</h3>
+        <span class="hint">Click a column heading to sort</span>
+      </div>
+      <div class="panel-body">
+        <div class="tbl-scroll"><table id="scorecard-table">
+          <thead></thead><tbody><tr><td class="loading">Loading analysis…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------- -->
+  <section id="dissociation">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Amplitude does not buy reliability</h2></div>
+    <div class="lede read">
+      <p>
+        Each mark is one construct at one intensity. The horizontal axis is how much larger
+        the response became; the vertical axis is how much more often a stimulus produced a
+        detectable response. If amplitude and reliability were the same property, the marks
+        would climb the diagonal. Bars are 95% intervals from resampling dishes.
+      </p>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Amplitude gain against reliability gain</h3>
+        <div class="legend" id="diss-legend"></div>
+      </div>
+      <div class="panel-body">
+        <div class="controls">
+          <span class="ctl-label">View</span>
+          <div class="seg" role="group" aria-label="Chart or table">
+            <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+            <button type="button" data-view="table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div id="diss-chart"></div>
+        <div id="diss-table" hidden></div>
+        <figcaption>
+          Five of fifteen pairs sit below zero: the response grew while per-trial reliability
+          fell. Two of those are individually significant (TRPP2 and TRPM4, both at 12 W/cm²).
+          The pooled reliability change is +0.015, bounded to ±0.11 — a constrained null
+          rather than an absence of power.
+        </figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------- -->
+  <section id="dose">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Dose–response</h2></div>
+    <div class="lede read">
+      <p>
+        Mean area under the curve per dish against ultrasound intensity, construct against its
+        matched wild-type control, with standard errors. The 0 W/cm² point is a sham: the full
+        stimulus sequence delivered at zero intensity.
+      </p>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Response against intensity</h3>
+        <div class="legend" id="dose-legend"></div>
+      </div>
+      <div class="panel-body">
+        <div class="charts" id="dose-charts"><div class="loading">Loading…</div></div>
+        <div class="note">
+          <strong>Half-maximal intensity cannot be estimated from these experiments.</strong>
+          No series saturates by 15 W/cm² — every curve is still rising at the strongest
+          stimulus tested — so a fitted I₅₀ falls outside the tested range in 29–90% of
+          bootstrap replicates depending on construct. Sensitivity is reported as a bracketed
+          detection threshold instead. Extending the intensity range until the response
+          flattens is the cheapest fix for a follow-up experiment.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ---------------------------------------------------------------- -->
+  <section id="detection">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Whether a stimulus worked</h2></div>
+    <div class="lede read">
+      <p>
+        Response probability is only as good as the rule that decides what counts as a
+        response. The obvious rule — peak in the 5 s after onset exceeds baseline plus three
+        standard deviations — fails here for two compounding reasons. Comparing the maximum of
+        about 500 samples against a 3σ bound is not a 3σ test; on pure noise it fires roughly
+        half the time. And these cultures burst spontaneously several times a minute, so a 5 s
+        window placed anywhere often contains a real transient that has nothing to do with the
+        stimulus.
+      </p>
+      <p>
+        The remedy is to compare each stimulus against windows drawn from the same dish's own
+        recording, away from any stimulus. Read the 0 W/cm² bars first: no ultrasound is
+        delivered there, so every response they report is false.
+      </p>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Detection rate by rule</h3>
+        <div class="legend" id="det-legend"></div>
+      </div>
+      <div class="panel-body">
+        <div class="charts" id="det-charts"><div class="loading">Loading…</div></div>
+        <figcaption>
+          Averaged over the sham conditions, the naive rule calls 57% of non-stimuli
+          responses; requiring the excursion to be sustained for 150 ms gives 44%; the
+          time-locked test gives 7%, against a nominal 5%. All three rules rise with
+          intensity, so all three see the real effect. What separates them is where they
+          start: the naive rule spends most of its range above a 57% floor it would report
+          with the transducer switched off, which is why a response probability quoted under
+          it cannot be compared across cultures that burst at different rates. The time-locked
+          rule starts at the nominal level and its rise is therefore interpretable.
+        </figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ---------------------------------------------------------------- -->
+  <section id="explorer">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Dish explorer</h2></div>
+    <div class="lede read">
+      <p>
+        Every deposited recording, with its per-stimulus metrics and quality-control flags.
+        Use it to see what a scorecard number is made of, and to find the measurements that
+        should not be in it.
+      </p>
+    </div>
+    <div class="controls">
+      <span class="ctl-label">Panel</span>
+      <div class="seg" id="exp-panel" role="group" aria-label="Panel"></div>
+      <span class="ctl-label" style="margin-left:8px">Condition</span>
+      <div class="seg" id="exp-cond" role="group" aria-label="Condition"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="exp-title">Recordings</h3>
+        <span class="hint" id="exp-hint"></span>
+      </div>
+      <div class="explorer">
+        <div class="dish-list" id="dish-list"></div>
+        <div class="dish-detail" id="dish-detail"><div class="loading">Loading recordings…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ---------------------------------------------------------------- -->
+  <section id="caveats">
+    <div class="sec-head"><span class="sec-num">07</span><h2>What stands, and how firmly</h2></div>
+    <div class="lede read">
+      <p>
+        The deposit sets hard limits on what can be asked of it. These are stated here rather
+        than in a methods appendix, because using a number without them is the main way this
+        analysis could mislead.
+      </p>
+    </div>
+    <div class="caveats">
+      <div class="caveat">
+        <span class="verdict v-firm">Firm</span>
+        <h3>Overexpression roughly doubles the response</h3>
+        <p>Consistent across all three constructs, p = 3.3 × 10⁻⁵, and free of association
+        with baseline noise or spontaneous rate.</p>
+      </div>
+      <div class="caveat">
+        <span class="verdict v-firm">Firm</span>
+        <h3>That gain does not reach per-trial reliability</h3>
+        <p>Bounded to ±0.11 against a certain 2× amplitude gain. Selecting constructs on
+        response magnitude would not separate one that improves reliability from one that
+        degrades it.</p>
+      </div>
+      <div class="caveat">
+        <span class="verdict v-no">Not supported</span>
+        <h3>Ranking the channels by contribution</h3>
+        <p>One set of seven control dishes serves the TRPP1, TRPP2 and TRPM4 comparisons
+        identically. With that control resampled once per replicate the three effects are the
+        same size to within rounding, and the published rank order is reproduced 22% of the
+        time against 17% from chance. Each channel is individually on the pathway; they cannot
+        be ordered.</p>
+      </div>
+      <div class="caveat">
+        <span class="verdict v-no">Not measurable</span>
+        <h3>Cell-to-cell heterogeneity</h3>
+        <p>Every trace is an average over 50–300 cell bodies. The single-cell layer was
+        discarded before deposition, so responder fractions and functional subpopulations
+        cannot be recovered at any sample size.</p>
+      </div>
+      <div class="caveat">
+        <span class="verdict v-no">Not measurable</span>
+        <h3>Culture-to-culture variability</h3>
+        <p>No preparation, animal or date identifiers are deposited, although the Methods say
+        amplitude varies by preparation and day. Cell- and culture-level variance cannot be
+        separated.</p>
+      </div>
+      <div class="caveat">
+        <span class="verdict v-part">Treat with caution</span>
+        <h3>Anything about kinetics</h3>
+        <p>Latency correlates with baseline noise at ρ = +0.33, partly because a
+        3σ threshold takes longer to cross in a noisier dish, and the published onset
+        criterion places response onset <em>before</em> the stimulus when implemented
+        literally. Recovery correlates with spontaneous rate at ρ = −0.32.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 8px">
+      Analysis code and full write-ups:
+      <a href="https://github.com/Simongriffin1/neuronal-activation">github.com/Simongriffin1/neuronal-activation</a>.
+      Source data are the Supplementary Data of
+      <a href="https://doi.org/10.1038/s41467-022-28040-1">Yoo et al. 2022</a>,
+      CC BY 4.0, retrieved from the
+      <a href="https://authors.library.caltech.edu/records/72vgc-kv512">CaltechAUTHORS record</a>.
+    </p>
+    <p style="margin:0" class="num">archive sha256 0eeb1b71ff9ac8ab025fefa5e3bf400c6f7eabcd65bfe74932e35770cb66685d</p>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
