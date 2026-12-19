@@ -38,6 +38,7 @@ class DishProfile:
     mean_auc: float
     mean_peak: float
     mean_latency: float
+    mean_latency_frac: float
     mean_recovery: float
     mean_snr: float
 
@@ -102,6 +103,7 @@ def dish_profile(tr: Trace, responses: list[StimulusResponse] | None = None) -> 
         mean_auc=mean_auc,
         mean_peak=_safe_mean([r.peak for r in rs]),
         mean_latency=_safe_mean([r.onset_threshold for r in rs]),
+        mean_latency_frac=_safe_mean([r.onset_frac for r in rs]),
         mean_recovery=_safe_mean([r.recovery_1e for r in rs]),
         mean_snr=_safe_mean([r.snr for r in rs]),
         response_probability=float(np.mean([r.responded for r in rs])),
@@ -192,6 +194,7 @@ class ConstructProfile:
     dish_cv: float
 
     mean_latency: float
+    mean_latency_frac: float
     mean_recovery: float
     mean_snr: float
     response_probability: float
@@ -248,6 +251,7 @@ def construct_profile(
         sem_auc=sem_auc,
         dish_cv=dish_cv,
         mean_latency=_med([d.mean_latency for d in per_dish]),
+        mean_latency_frac=_med([d.mean_latency_frac for d in per_dish]),
         mean_recovery=_med([d.mean_recovery for d in per_dish]),
         mean_snr=_med([d.mean_snr for d in per_dish]),
         response_probability=_safe_mean([d.response_probability for d in per_dish]),

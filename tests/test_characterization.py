@@ -264,3 +264,49 @@ def test_detection_threshold_reports_no_separation():
             found += 1
     # Three intensities examined per trial, so the per-trial rate is ~1-(1-a)^3.
     assert found / trials < 0.25
+
+
+def _delayed_trace(noise: float, seed: int, delay: float = 0.75,
+                   amplitude: float = 10.0, rise: float = 0.15) -> Trace:
+    """Synthetic dish with a known onset, so an estimator's bias is measurable."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(N) / FS
+    f = rng.normal(0.0, noise, N)
+    for onset in STIM_TIMES_5:
+        m = t >= onset + delay
+        dt = t[m] - onset - delay
+        f[m] += amplitude * (1.0 - np.exp(-dt / rise)) * np.exp(-dt / 1.0)
+    return Trace("Fig7/x.mat", "fdata1", t, f)
+
+
+def test_fractional_onset_does_not_scale_with_noise():
+    """The confounder fix of docs/report.md section 5.
+
+    ``onset_threshold`` crosses baseline + 3 SD, so its threshold grows with the
+    dish's noise and the estimate drifts later in a noisier dish. ``onset_frac``
+    crosses a fixed fraction of the trial's own peak, so it must not.
+    """
+    noises = [0.05, 0.2, 0.5, 1.0]
+    thr, frac = [], []
+    for i, noise in enumerate(noises):
+        rs = stimulus_responses(_delayed_trace(noise, seed=100 + i))
+        rs = [r for r in rs if r.responded]
+        assert rs, f"no response detected at noise={noise}"
+        thr.append(float(np.nanmean([r.onset_threshold for r in rs])))
+        frac.append(float(np.nanmean([r.onset_frac for r in rs])))
+
+    # The threshold estimator is pulled later as noise grows.
+    assert thr[-1] - thr[0] > 0.04
+    # The fractional estimator stays put, and near the true onset. The 20% point
+    # of a 150 ms rise sits ~35 ms after onset, so it is early by construction.
+    assert max(frac) - min(frac) < 0.04
+    assert all(abs(x - 0.75) < 0.12 for x in frac)
+
+
+def test_fractional_onset_tracks_a_real_delay_difference():
+    """It must still see a genuine kinetic difference, not just be stable."""
+    fast = stimulus_responses(_delayed_trace(0.3, seed=11, delay=0.40))
+    slow = stimulus_responses(_delayed_trace(0.3, seed=12, delay=0.90))
+    fm = float(np.nanmean([r.onset_frac for r in fast if r.responded]))
+    sm = float(np.nanmean([r.onset_frac for r in slow if r.responded]))
+    assert sm - fm == pytest.approx(0.5, abs=0.1)

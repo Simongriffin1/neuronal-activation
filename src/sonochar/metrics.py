@@ -52,6 +52,23 @@ PAPER_MIN_R2 = 0.95
 #: Threshold, in baseline SDs, for calling a sample part of a response.
 RESPONSE_SD_THRESHOLD = 3.0
 
+#: Fraction of the trial's own peak that defines a noise-independent onset.
+#:
+#: ``onset_threshold`` crosses baseline + 3 SD, so its threshold *scales with the
+#: dish's noise*: a noisier dish takes longer to cross, which manufactured the
+#: rho = +0.33 association between latency and baseline SD reported in
+#: docs/hypothesis-tests.md section 4. Crossing a fixed fraction of the trial's
+#: own peak removes that scaling: the threshold is set by the response, not by
+#: the noise. It is still a biased estimator when SNR is low -- noise displaces
+#: the apparent peak -- but the bias no longer tracks the noise level, which is
+#: what a between-arm latency comparison needs.
+ONSET_PEAK_FRACTION = 0.2
+
+#: Smoothing applied before the fractional-onset search, seconds. A calcium
+#: transient rises over hundreds of ms, so 100 ms of smoothing costs no real
+#: timing information and stops one sample from setting the crossing.
+ONSET_SMOOTH_S = 0.1
+
 #: Seconds the signal must stay above that threshold for the excursion to count.
 #:
 #: Without this, "peak in the window exceeds baseline + 3 SD" is a comparison of
@@ -82,6 +99,7 @@ class StimulusResponse:
 
     onset_4pl: float          # seconds after onset; NaN if the fit was rejected
     onset_threshold: float    # seconds after onset; NaN if never crossed
+    onset_frac: float         # seconds after onset, 20% of this trial's peak
     r2_4pl: float
 
     recovery_1e: float        # seconds from peak to 1/e of peak; NaN if no recovery
@@ -119,6 +137,44 @@ def _fit_4pl(t: np.ndarray, y: np.ndarray) -> tuple[np.ndarray | None, float]:
     ss_tot = float(((y - y.mean()) ** 2).sum())
     r2 = 1.0 - float((resid**2).sum()) / ss_tot if ss_tot > 0 else float("nan")
     return params, r2
+
+
+def _moving_average(y: np.ndarray, n: int) -> np.ndarray:
+    """Centred moving average, edge-padded, for the fractional-onset search."""
+    if n <= 1 or y.size < n:
+        return y.astype(float)
+    pad = n // 2
+    padded = np.concatenate([np.full(pad, y[0]), y.astype(float), np.full(pad, y[-1])])
+    kern = np.ones(n) / n
+    sm = np.convolve(padded, kern, mode="same")
+    return sm[pad:pad + y.size]
+
+
+def _fractional_onset(rt: np.ndarray, ry: np.ndarray, k_peak: int,
+                      peak: float, dt: float) -> float:
+    """Time at which the rising phase first reaches a fixed fraction of its peak.
+
+    Searched backwards from the peak so that an earlier, unrelated excursion in
+    the same window cannot claim the onset, and linearly interpolated between
+    samples. Returns NaN when the peak is not positive or the rise is shorter
+    than two samples.
+    """
+    if not np.isfinite(peak) or peak <= 0 or k_peak < 1:
+        return float("nan")
+    n = max(int(round(ONSET_SMOOTH_S / dt)), 1) if dt > 0 else 1
+    sm = _moving_average(ry[:k_peak + 1], n)
+    target = ONSET_PEAK_FRACTION * peak
+    below = np.flatnonzero(sm < target)
+    if below.size == 0:
+        return float(rt[0])
+    j = int(below[-1])
+    if j >= k_peak:
+        return float(rt[k_peak])
+    y0, y1 = sm[j], sm[j + 1]
+    if y1 == y0:
+        return float(rt[j + 1])
+    frac = (target - y0) / (y1 - y0)
+    return float(rt[j] + frac * (rt[j + 1] - rt[j]))
 
 
 def _sustained_runs(mask: np.ndarray, min_samples: int) -> np.ndarray:
@@ -215,6 +271,12 @@ def stimulus_responses(
         # noise sample early in the window cannot set the latency.
         onset_threshold = float(rt[above[0]]) if above.size else float("nan")
 
+        # --- onset relative to the trial's own peak --------------------------
+        # Primary estimator for any between-arm latency comparison, because its
+        # threshold does not scale with the dish's noise. Only defined for a
+        # trial that produced a sustained response.
+        onset_frac = _fractional_onset(rt, ry, k_peak, peak, dt) if responded else float("nan")
+
         # --- recovery --------------------------------------------------------
         recovery_1e = float("nan")
         recovery_baseline = float("nan")
@@ -232,7 +294,8 @@ def stimulus_responses(
                 trace_key=tr.key, stim_index=i, stim_time=float(onset),
                 baseline_mean=b_mean, baseline_sd=b_sd,
                 peak=peak, peak_time=peak_time, auc=auc, snr=snr,
-                onset_4pl=onset_4pl, onset_threshold=onset_threshold, r2_4pl=float(r2),
+                onset_4pl=onset_4pl, onset_threshold=onset_threshold,
+                onset_frac=onset_frac, r2_4pl=float(r2),
                 recovery_1e=recovery_1e, recovery_baseline=recovery_baseline,
                 responded=responded, responded_naive=responded_naive,
                 fit_rejected=bool(fit_rejected),

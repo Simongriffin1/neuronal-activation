@@ -3,7 +3,7 @@
 Quantitative characterization of sonogenetic actuator performance, built on
 publicly available experimental data.
 
-**Current state: Day 4 complete — hypotheses tested, confounders screened.** Nothing in this repository contains synthetic or
+**Current state: Day 6 complete — report written and the next experiment specified.** Nothing in this repository contains synthetic or
 simulated data.
 
 ## What this is
@@ -26,6 +26,10 @@ Start here:
   this project measures that the paper does not
 - [`docs/hypothesis-tests.md`](docs/hypothesis-tests.md) — formal tests,
   confounders, and what stands or falls
+- **[`docs/report.md`](docs/report.md) — the research report: the whole
+  argument in one place, with every correction logged**
+- [`docs/next-experiment.md`](docs/next-experiment.md) — the prospective
+  experiment this implies, powered from the archive's measured variance
 
 ## Findings so far
 
@@ -164,3 +168,30 @@ CC BY 4.0 and retrieved from the
 on 2026-12-18. The archive itself is not redistributed here; `data/raw/CHECKSUMS.txt`
 pins the exact bytes this analysis was run against. Analysis code in this
 repository is original.
+
+### Day 6 — report, and the kinetic question settled
+
+19. **A prediction of mine did not hold, and that is recorded as a result.**
+    Day 4 attributed the latency/baseline-noise association (ρ = +0.33) partly
+    to the 3-SD threshold estimator. A noise-independent estimator was built and
+    validated against synthetic ground truth — flat across a 15-fold noise range
+    where the 3-SD estimator drifts by 0.23 s — and on the real dishes the
+    association barely moves (ρ = +0.32, and +0.28 with SNR partialled out). It
+    is a property of the recordings, not of the measurement.
+20. **Which makes the kinetic claims worse, not better.** The overexpression arm
+    has the noisier baseline in 14 of 18 Fig 7 pairs (mean robust SD 1.72 vs
+    1.21, paired p = 0.0017), so the arms differ in the variable that predicts
+    latency. Under either estimator, no construct-vs-control onset comparison
+    reaches p < 0.05, and the smallest p-values run in the direction of the
+    construct being *slower*.
+21. **Overexpression raises the baseline noise floor** (robust SD higher in 14
+    of 18 pairs, paired p = 0.0027) with peak-to-peak excursion unchanged —
+    a baseline signature a population average can detect but cannot explain.
+    Exploratory.
+22. **The two headline endpoints need very different sample sizes.** From the
+    archive's own variance: 16 dishes per arm for a 1.5× amplitude difference,
+    but **28–46** for a +0.15 to +0.20 difference in per-trial reliability,
+    because the between-dish SD of reliability is 0.23 and more stimuli per dish
+    cannot average it away. An experiment sized for amplitude — which is the
+    shape of the published design — is badly underpowered for reliability.
+    `scripts/run_power.py`.

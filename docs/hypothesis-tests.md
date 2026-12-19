@@ -177,6 +177,19 @@ onset criterion was unusable as written — kinetic claims from this archive sho
 be treated as the least secure of its results. Any latency comparison needs
 baseline SD as a covariate, or a noise-independent onset definition.
 
+> **Day 6 correction, left in place.** "This is an estimator artefact as much as
+> a biological one" was a testable claim and it did not survive the test. A
+> noise-independent estimator (`onset_frac`, 20% of the trial's own peak) is
+> flat across a 15-fold noise range on synthetic traces with a known onset,
+> while the 3-SD estimator drifts 0.758 s -> 0.990 s. Run on the same 160
+> dishes, the association barely moves: rho = +0.334 -> **+0.323**, and it
+> survives partialling out SNR (rho = +0.28). The association is a property of
+> the recordings, not of the estimator. The practical conclusion is unchanged
+> and in fact firmer: the construct arms are noisier than their controls in 14
+> of 18 Fig 7 pairs (paired p = 0.0017), so the arms differ in the variable
+> that predicts latency, and no onset comparison here is interpretable. See
+> `scripts/run_latency_check.py` and docs/report.md section 5.5.
+
 **Recovery is confounded by spontaneous activity**, ρ = −0.32: a dish that bursts
 often appears to "recover" faster, because activity returns to a higher floor and
 the decay criterion is met sooner. Same remedy.

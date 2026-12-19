@@ -546,10 +546,13 @@ footer a { color: var(--ink-dim); }
       <div class="caveat">
         <span class="verdict v-part">Treat with caution</span>
         <h3>Anything about kinetics</h3>
-        <p>Latency correlates with baseline noise at ρ = +0.33, partly because a
-        3σ threshold takes longer to cross in a noisier dish, and the published onset
-        criterion places response onset <em>before</em> the stimulus when implemented
-        literally. Recovery correlates with spontaneous rate at ρ = −0.32.</p>
+        <p>Latency runs later in dishes with noisier baselines, ρ = +0.33, and that
+        survives a noise-independent onset estimator (ρ = +0.32), so it is a property
+        of the recordings rather than of the measurement. The overexpression arms are
+        the noisier ones in 14 of 18 pairs, so the arms differ in the variable that
+        predicts latency. The published onset criterion also places response onset
+        <em>before</em> the stimulus when implemented literally. Recovery correlates
+        with spontaneous rate at ρ = −0.32, with no fix.</p>
       </div>
     </div>
   </section>
